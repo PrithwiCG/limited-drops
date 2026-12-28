@@ -6,7 +6,8 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff">
 <title>Limited Wallpaper Drops</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<meta name="claude:search" content="An online store for limited-edition digital wallpapers sold in numbered copies at ₹20 each, with the money going to charity. Visitors browse 3D, art, nature, animated, cartoon and mechanical wallpapers in a rotating reel and a filterable grid, try them on phone, tablet, laptop and monitor, then pay by UPI or PayPal and download a pack of 5 wallpapers for desktop, phone and tablet. White, ocean blue and coral with large serif type and a 3D sculpture. Also a wallpaper shop, art drop or digital print gallery.">
+<meta name="description" content="Rare wallpapers for phone, tablet and desktop. Only 50 copies of each. Own yours for ₹20."><meta property="og:type" content="website"><meta property="og:url" content="https://limited-drops.pages.dev/"><meta property="og:title" content="Limited Drops: only 50 copies of each"><meta property="og:description" content="Rare wallpapers for phone, tablet and desktop. Own yours for ₹20 before the last copy sells."><meta property="og:image" content="https://limited-drops.pages.dev/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An online store for limited-edition digital wallpapers sold in only 50 numbered copies each, at ₹20 per copy. Visitors browse 3D, art, nature, animated, cartoon and mechanical wallpapers in a rotating reel and a filterable grid, try them on phone, tablet, laptop and monitor, then pay by UPI or PayPal and download a pack of 5 wallpapers for desktop, phone and tablet. White, ocean blue and coral with large serif type and a 3D sculpture. Also a wallpaper shop, art drop or digital print gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -153,7 +154,7 @@ nav a{display:inline-flex;align-items:center;gap:6px}
   <div class="lover">
     <div class="ltop">
       <div class="kick" id="lKick">Limited editions · Authenticity codes</div>
-      <div class="lhead"><h1 id="lTitle">Limited Drops</h1><span class="sub" id="lSub">Numbered wallpapers, one edition at a time</span></div>
+      <div class="lhead"><h1 id="lTitle">Limited Drops</h1><span class="sub" id="lSub">Only 50 copies of each. Own yours for ₹20.</span></div>
       <p class="ltag" id="lTag"></p>
     </div>
     <div class="reelWrap" id="reelWrap" aria-label="Current wallpapers">
@@ -181,7 +182,7 @@ nav a{display:inline-flex;align-items:center;gap:6px}
 <div class="drift" id="homeDrift"><div class="dh"><div><h2>On the wall right now</h2><p>Each one is released in a fixed number of copies, then never sold again.</p></div><a class="btn" href="#shop">See every drop</a></div><div class="dtrack" id="dTrack"></div></div>
 <div class="band fit" id="homeFit"><div class="wrap"><div><h2>One drop fits every screen you own</h2><p>Your pack holds 5 wallpapers: desktop in 4K and phone, each in PNG and JPG, plus a tablet JPG. Pick one to try it on.</p><div class="sw" id="fitSw" role="group" aria-label="Choose a wallpaper to try"></div><button class="btn" id="fitBuy">Get this wallpaper</button></div>
 <div class="stage" aria-hidden="true"><div class="dev d-mon"><canvas data-d="1120x630"></canvas></div><div class="dev d-lap"><canvas data-d="800x500"></canvas></div><div class="dev d-tab"><canvas data-d="480x640"></canvas></div><div class="dev d-ph"><canvas data-d="360x760"></canvas></div></div></div></div>
-<div class="band give"><div class="wrap"><div><p class="bigp price"><i>₹</i>20</p><h2>per art, and all of it goes to charity</h2></div><ol><li><b>Pick a drop</b><span>Choose the wallpaper and how many copies you want.</span></li><li><b>Pay by UPI or PayPal</b><span>PhonePe, Google Pay, Paytm or any UPI app.</span></li><li><b>Download your pack</b><span>5 wallpapers for desktop, phone and tablet, with your own hidden code inside.</span></li></ol></div></div>
+<div class="band give"><div class="wrap"><div><p class="bigp price"><i>₹</i>20</p><h2>owns 1 of only <span data-cap>50</span> copies</h2></div><ol><li><b>Pick a drop</b><span>Choose the wallpaper and how many copies you want.</span></li><li><b>Pay by UPI or PayPal</b><span>PhonePe, Google Pay, Paytm or any UPI app.</span></li><li><b>Download your pack</b><span>5 wallpapers for desktop, phone and tablet, with your own hidden code inside.</span></li></ol></div></div>
 </section>
 
 <section id="v-story" class="view" hidden>
@@ -198,7 +199,7 @@ nav a{display:inline-flex;align-items:center;gap:6px}
   <div class="pillars">
     <div class="card"><b>Numbered</b><span class="muted">Every drop has a fixed number of copies. When they're gone, that wallpaper is never sold again.</span></div>
     <div class="card"><b>Authentic</b><span class="muted">Each copy carries its own code, hidden inside the picture. You can't see it, but the store can read it to prove it's genuine.</span></div>
-    <div class="card"><b>₹20 per art</b><span class="muted">The price stays small, and the money from every copy goes to charity.</span></div>
+    <div class="card"><b>₹20 per art</b><span class="muted">One small price for every wallpaper. No subscription and no ads.</span></div>
   </div>
   <div class="storybody" id="aboutBody"></div>
   <div class="row"><a class="btn pri" href="#shop">Enter the store</a><a class="btn" href="#verify">Verify a code</a></div>
@@ -253,12 +254,12 @@ nav a{display:inline-flex;align-items:center;gap:6px}
   <button data-tab="all" aria-pressed="true">All drops</button><button data-tab="3d" aria-pressed="false">3D gallery</button><button data-tab="avail" aria-pressed="false">Available</button><button data-tab="out" aria-pressed="false">Sold out</button><button data-tab="fav" aria-pressed="false">Favourites</button>
 </div></div>
 <div class="band libHead"><div class="wrap">
-  <div class="count"><span id="stLive">0</span> drops · <span id="stLeft">0</span> copies left · <span id="stRaised">₹0</span> raised for charity</div>
+  <div class="count"><span id="stLive">0</span> drops · <span id="stLeft">0</span> copies left · only <span data-cap>50</span> of each</div>
   <button class="pri" id="upQuick" hidden style="margin-bottom:14px;position:relative;z-index:1">＋ Upload wallpaper</button>
   <h1><span class="wd" style="color:inherit"><b style="--d:.05s">Limited-edition</b></span> <span class="wd"><b style="--d:.18s">wallpapers</b></span></h1>
   <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 </div></div>
-<div class="ticker" aria-hidden="true" style="margin:-24px 0 24px"><div><span>₹20 per art</span><span>100% to charity</span><span>Numbered editions</span><span>Authenticity code on every copy</span><span>5 wallpapers in every pack</span><span>JPG and PNG</span><span>Pay by UPI or PayPal</span><span>₹20 per art</span><span>100% to charity</span><span>Numbered editions</span><span>Authenticity code on every copy</span><span>5 wallpapers in every pack</span><span>JPG and PNG</span><span>Pay by UPI or PayPal</span></div></div>
+<div class="ticker" aria-hidden="true" style="margin:-24px 0 24px"><div><span>₹20 per art</span><span>Only <span data-cap>50</span> copies of each</span><span>Numbered editions</span><span>Authenticity code on every copy</span><span>5 wallpapers in every pack</span><span>JPG and PNG</span><span>Pay by UPI or PayPal</span><span>₹20 per art</span><span>Only <span data-cap>50</span> copies of each</span><span>Numbered editions</span><span>Authenticity code on every copy</span><span>5 wallpapers in every pack</span><span>JPG and PNG</span><span>Pay by UPI or PayPal</span></div></div>
 <div class="band" style="padding-top:0"><div class="wrap lib">
   <aside class="rail" aria-label="Filters">
     <div><h4>Price</h4><button aria-pressed="true" disabled>₹20 per art <span>all</span></button></div>
@@ -287,7 +288,7 @@ nav a{display:inline-flex;align-items:center;gap:6px}
         <tr><td>Proof it's yours</td><td>None</td><td>A unique authenticity code per copy</td></tr>
         <tr><td>Sizes and formats</td><td>Usually one size</td><td>5 files: desktop and phone in PNG and JPG, tablet in JPG</td></tr>
         <tr><td>Watermarks</td><td>Often, or low resolution</td><td>Clean, full resolution after purchase</td></tr>
-        <tr><td>Where the money goes</td><td>Ads</td><td>₹20 per art to charity</td></tr>
+        <tr><td>Price</td><td>Free, often with ads</td><td>₹20 once, no ads</td></tr>
       </tbody></table></div>
     </section>
     <section class="sec" id="how">
@@ -299,10 +300,10 @@ nav a{display:inline-flex;align-items:center;gap:6px}
         <div class="card"><h3>Download your pack</h3><p class="small muted">Once payment is confirmed, download the ZIP from My packs.</p></div>
       </div>
     </section>
-    <section class="sec" id="charity">
-      <h2>Where your ₹20 goes</h2>
-      <p>The full price of every copy goes to charity. The running total at the top of this page counts every confirmed copy sold.</p>
-      <div class="split"><div class="card"><b style="font-size:28px;color:var(--acc)">₹20</b><p class="small muted">per art, the same for every drop</p></div><div class="card"><b style="font-size:28px;color:var(--acc)">100%</b><p class="small muted">of the price goes to charity</p></div><div class="card"><b style="font-size:28px;color:var(--acc)" id="stRaised2">₹0</b><p class="small muted">raised so far</p></div></div>
+    <section class="sec" id="value">
+      <h2>What ₹20 gets you</h2>
+      <p>One payment, no subscription. When the last copy sells, that wallpaper is never sold again.</p>
+      <div class="split"><div class="card"><b style="font-size:28px;color:var(--acc)">1 of <span data-cap>50</span></b><p class="small muted">copies, with your own authenticity code</p></div><div class="card"><b style="font-size:28px;color:var(--acc)">5 files</b><p class="small muted">for your phone, tablet and desktop</p></div><div class="card"><b style="font-size:28px;color:var(--acc)">4K</b><p class="small muted">on desktop, clean, with no preview marks</p></div></div>
     </section>
     <section class="sec" id="authentic">
       <h2>Checking a copy</h2>
@@ -570,10 +571,10 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </style>
 <footer class="band" style="background:var(--panel)"><div class="wrap">
   <div class="fcols">
-    <div><h4 id="footName">Limited Drops</h4><p class="small">Numbered wallpapers. ₹20 per art, all to charity.</p></div>
+    <div><h4 id="footName">Limited Drops</h4><p class="small">Only <span data-cap>50</span> copies of each. Own yours for ₹20.</p></div>
     <div><h4>Shop</h4><a href="#drops">Current drops</a><a href="#cart">Cart</a><a href="#purchases">My packs</a><a href="#account">Your account</a></div>
     <div><h4>Learn</h4><a href="#about">What is a drop?</a><a href="#compare">Drops vs free downloads</a><a href="#how">How it works</a></div>
-    <div><h4>Trust</h4><a href="#authentic">Checking a copy</a><a href="#verify">Verify a code</a><a href="#charity">Where your ₹20 goes</a></div>
+    <div><h4>Trust</h4><a href="#authentic">Checking a copy</a><a href="#verify">Verify a code</a><a href="#value">What ₹20 gets you</a></div>
   </div>
   <p class="small" style="margin-top:28px;border-top:1px solid var(--line);padding-top:16px">Previews on this site are watermarked. Only the purchased pack is clean, and it carries your code.</p>
 </div></footer>
@@ -770,12 +771,13 @@ const left=w=>Math.max(0,(w.limit||0)-(w.sold||0));
 let tab='all',avail='all',tagF='all',favs=[];try{favs=JSON.parse(localStorage.getItem('wp-favs')||'[]')}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem('wp-favs',JSON.stringify(favs))}catch(e){}};
 const PROMOS=[
- ['Every ₹20 goes to charity','The full price of each copy is donated. The count at the top shows what your purchases have raised.','#charity','How it works'],
+ ['Once it sells out, it is gone','We never sell a wallpaper again after its last copy. Own yours for ₹20 while it is still here.','#value','See what you get'],
  ['Got a copy? Check it\'s genuine','Upload the picture. We read the code hidden inside it and show who it\'s licensed to.','#verify','Verify a code'],
  ['Your packs, on any device','Sign in and every pack you buy waits in My packs, ready to download.','#purchases','Open My packs']];
+/* "only 50 copies" always follows the real limits: the biggest one on sale */
+let CAP=50;function capText(live){const n=Math.max(0,...live.map(w=>w.limit||0));if(!n)return;CAP=n;document.querySelectorAll('[data-cap]').forEach(e=>{if(e.textContent!==String(n))e.textContent=n});if(typeof lText==='function'&&LST)lText()}
 function renderShop(){const q=$('#q').value.trim().toLowerCase();const live=walls.filter(w=>!w.retired);
- const raised=rupee(walls.reduce((a,w)=>a+(w.sold||0),0)*(S.cfg.price||20));
- $('#stLive').textContent=live.length;$('#stLeft').textContent=live.reduce((a,w)=>a+left(w),0);$('#stRaised').textContent=raised;const r2=$('#stRaised2');if(r2)r2.textContent=raised;
+ $('#stLive').textContent=live.length;$('#stLeft').textContent=live.reduce((a,w)=>a+left(w),0);capText(live);
  const na=live.filter(w=>left(w)).length;
  $('#fAvail').innerHTML='<h4>Availability</h4>'+[['all','All',live.length],['avail','Available',na],['out','Sold out',live.length-na]].map(([k,l,n])=>`<button data-av="${k}" aria-pressed="${avail===k}">${l} <span>${n}</span></button>`).join('');
  const tc={};live.forEach(w=>(w.tags||[]).forEach(t=>{t=String(t).toLowerCase();tc[t]=(tc[t]||0)+1}));const CATS=['3d','art','nature','animated','cartoon','mechanical'],tags=[...CATS.filter(t=>tc[t]).map(t=>[t,tc[t]]),...Object.entries(tc).filter(([t])=>!CATS.includes(t)).sort((a,b)=>b[1]-a[1]).slice(0,6)];if(tagF!=='all'&&!tc[tagF])tagF='all';
@@ -874,13 +876,13 @@ const AUTOPAY=()=>OWN&&!!window.PD_PAY;
 function renderPay(){const n=cartTotal(),inr=n*S.cfg.price,box=$('#payBody'),auto=AUTOPAY()&&method==='upi';$('#mUpi').textContent=AUTOPAY()?'UPI, card or net banking':'UPI';$('#mPp').hidden=AUTOPAY()&&!S.cfg.pp;$('#refLbl').hidden=auto;$('#oRef').required=!auto;$('#placeBtn').textContent=auto?'Pay '+rupee(Math.max(inr,payN===n?payAmt||0:0)):"I've paid — place order";$('#cartTotal').textContent=rupee(inr);
  $('#mUpi').setAttribute('aria-pressed',method==='upi');$('#mPp').setAttribute('aria-pressed',method==='pp');
  if(auto){if(payN!==n||payAmt<inr){payAmt=inr;payN=n}
-  box.innerHTML=`<label class="amt">Amount to pay (₹)<span class="amtRow"><span class="rs">₹</span><input id="payAmt" type="number" inputmode="numeric" min="${inr}" step="1" value="${payAmt}"></span><span class="small muted">Minimum ${rupee(inr)} for ${n} cop${n===1?'y':'ies'}. Pay more to give extra to charity.</span></label><p class="small muted" style="margin:0">Your wallpapers download by themselves as soon as the payment succeeds${window.PD_MAIL?', and we email them to your Gmail':''}.</p>`;
+  box.innerHTML=`<label class="amt">Amount to pay (₹)<span class="amtRow"><span class="rs">₹</span><input id="payAmt" type="number" inputmode="numeric" min="${inr}" step="1" value="${payAmt}"></span><span class="small muted">Minimum ${rupee(inr)} for ${n} cop${n===1?'y':'ies'}. You can pay more to support the store.</span></label><p class="small muted" style="margin:0">Your wallpapers download by themselves as soon as the payment succeeds${window.PD_MAIL?', and we email them to your Gmail':''}.</p>`;
   $('#payAmt').addEventListener('input',e=>{const v=Math.round(+e.target.value);payAmt=Math.min(100000,Math.max(inr,v||0));$('#placeBtn').textContent='Pay '+rupee(payAmt)});$('#payAmt').addEventListener('change',e=>{e.target.value=payAmt});return}
  if(method==='upi'){$('#refLbl').firstChild.textContent='UPI transaction ID (UTR, 12 digits)';
   if(!S.cfg.upi){box.innerHTML='<p class="muted">The store owner hasn\'t added a UPI ID yet.</p>';return}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   payAmt=Math.max(inr,payAmt||0);if(payAmt<inr||payN!==n){payAmt=inr;payN=n}
-  box.innerHTML=`<div class="upiBox"><div class="qrMain"><div id="qr" role="img" aria-label="QR code to pay by UPI"></div><div><h3>Scan to pay <span class="price" id="qrAmt"></span></h3><p class="muted">Open PhonePe, Google Pay, Paytm or any UPI app, tap Scan and point it at this code. The amount is filled in for you.</p></div></div><label class="amt">Amount to pay (₹)<span class="amtRow"><span class="rs">₹</span><input id="payAmt" type="number" inputmode="numeric" min="${inr}" step="1" value="${payAmt}"></span><span class="small muted">Minimum ${rupee(inr)} for ${n} cop${n===1?'y':'ies'}. Pay more to give extra to charity.</span></label>
+  box.innerHTML=`<div class="upiBox"><div class="qrMain"><div id="qr" role="img" aria-label="QR code to pay by UPI"></div><div><h3>Scan to pay <span class="price" id="qrAmt"></span></h3><p class="muted">Open PhonePe, Google Pay, Paytm or any UPI app, tap Scan and point it at this code. The amount is filled in for you.</p></div></div><label class="amt">Amount to pay (₹)<span class="amtRow"><span class="rs">₹</span><input id="payAmt" type="number" inputmode="numeric" min="${inr}" step="1" value="${payAmt}"></span><span class="small muted">Minimum ${rupee(inr)} for ${n} cop${n===1?'y':'ies'}. You can pay more to support the store.</span></label>
    <div class="apps">${[['pp','aPhonePe','PhonePe'],['gp','aGPay','Google Pay'],['pt','aPaytm','Paytm'],['any','aAny','Other UPI app']].map(([k,id,t])=>mobile?`<a class="app ${k}" data-app="${k}" id="${id}" href="#">${t}</a>`:`<button type="button" class="app ${k}" data-app="${k}" id="${id}">${t}</button>`).join('')}</div>
    <p class="small muted" style="margin:6px 0 0">${mobile?'On this phone? Tap your app and it opens with the amount filled in.':'You can also tap your app for a bigger code.'} After paying, paste the 12-digit UTR below.</p>
    </div>`;
@@ -964,12 +966,12 @@ function makeInvoice(o){const units=o.units||[],price=S.cfg.price||20,qty=o.qty|
   y+=10;d.setFillColor(242,242,243);d.rect(M,y,W-2*M,26,'F');d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(90,90,98);d.text('WALLPAPER',M+10,y+17);d.text('AUTHENTICITY CODE',M+200,y+17);d.text('QTY',M+370,y+17);d.text('AMOUNT',W-M-10,y+17,{align:'right'});y+=26;
   d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(20,20,22);d.setDrawColor(230,230,232);
   rows.forEach(r=>{y+=24;d.text(String(r[0]).slice(0,30),M+10,y);d.setFont('courier','normal');d.setFontSize(10);d.text(String(r[1]),M+200,y);d.setFont('helvetica','normal');d.setFontSize(11);d.text(r[2],M+378,y);d.text('INR '+(+r[3]).toFixed(2),W-M-10,y,{align:'right'});d.line(M,y+10,W-M,y+10)});
-  if(extra>0){y+=24;d.text('Extra charity contribution',M+10,y);d.text('INR '+extra.toFixed(2),W-M-10,y,{align:'right'});d.line(M,y+10,W-M,y+10)}
+  if(extra>0){y+=24;d.text('Extra support for the store',M+10,y);d.text('INR '+extra.toFixed(2),W-M-10,y,{align:'right'});d.line(M,y+10,W-M,y+10)}
   y+=40;d.setFont('helvetica','bold');d.setFontSize(13);d.text('Total paid',W-M-170,y);d.setTextColor(226,73,47);d.text((o.cur&&o.cur!=='INR')?paid+' '+o.cur:'INR '+paid.toFixed(2),W-M-10,y,{align:'right'});
   y+=50;d.setTextColor(90,90,98);d.setFont('helvetica','normal');d.setFontSize(9.5);
-  ['Personal-use licence for each wallpaper listed above. Each picture carries its authenticity code hidden','inside it. You cannot see it, but the store can read it to prove the copy is yours.','Payments from every art go to charity. This is a computer-generated receipt and needs no signature.','Check any code on the Verify page of the store.'+(o.edits&&o.edits.length?' Details corrected by the store after manual validation.':'')].forEach(t=>{d.text(t,M,y);y+=14});
+  ['Personal-use licence for each wallpaper listed above. Each picture carries its authenticity code hidden','inside it. You cannot see it, but the store can read it to prove the copy is yours.','This is a computer-generated receipt and needs no signature.','Check any code on the Verify page of the store.'+(o.edits&&o.edits.length?' Details corrected by the store after manual validation.':'')].forEach(t=>{d.text(t,M,y);y+=14});
   return {name:'INVOICE.pdf',data:d.output('blob')}}
- const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${inv}</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:720px;margin:40px auto;color:#111}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.r{text-align:right}</style></head><body><h1>${esc(S.cfg.name)}</h1><p><b>Invoice ${esc(inv)}</b> · ${esc(dt.toLocaleDateString('en-IN'))}</p><p>Billed to: ${esc(o.name)} (${esc(o.contact)})<br>Order: ${esc(o.id)} · ${esc(o.method)} · UTR ${esc(o.ref)}</p><table><tr><th>Wallpaper</th><th>Code</th><th>Qty</th><th class="r">Amount</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r">₹${(+r[3]).toFixed(2)}</td></tr>`).join('')}${extra>0?`<tr><td colspan="3">Extra charity contribution</td><td class="r">₹${extra.toFixed(2)}</td></tr>`:''}<tr><th colspan="3">Total paid</th><th class="r">₹${paid.toFixed(2)}</th></tr></table><p>Personal-use licence. Computer-generated receipt.</p></body></html>`;
+ const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${inv}</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:720px;margin:40px auto;color:#111}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.r{text-align:right}</style></head><body><h1>${esc(S.cfg.name)}</h1><p><b>Invoice ${esc(inv)}</b> · ${esc(dt.toLocaleDateString('en-IN'))}</p><p>Billed to: ${esc(o.name)} (${esc(o.contact)})<br>Order: ${esc(o.id)} · ${esc(o.method)} · UTR ${esc(o.ref)}</p><table><tr><th>Wallpaper</th><th>Code</th><th>Qty</th><th class="r">Amount</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r">₹${(+r[3]).toFixed(2)}</td></tr>`).join('')}${extra>0?`<tr><td colspan="3">Extra support for the store</td><td class="r">₹${extra.toFixed(2)}</td></tr>`:''}<tr><th colspan="3">Total paid</th><th class="r">₹${paid.toFixed(2)}</th></tr></table><p>Personal-use licence. Computer-generated receipt.</p></body></html>`;
  return {name:'INVOICE.html',data:new Blob([h],{type:'text/html'})}}
 const fileName=t=>String(t).replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'_')||'wallpaper';
 /* the 5 wallpapers of one copy, each with its hidden code. jpgOnly: the 3 JPGs, small enough to email */
@@ -1007,7 +1009,7 @@ $('#loadFiles').addEventListener('change',async e=>{const fs=[...e.target.files]
  loading=false;e.target.disabled=false;e.target.value='';m.textContent=`${ok} loaded ✓`+(bad?` ${bad} did not upload. Choose the pictures again to retry only those.`:'')+(other?` ${other} skipped: already in the store or not part of this package.`:'')+(todo.size?` ${todo.size} still to load.`:' Your store is ready.');$('#loadInfo').textContent='';if(ok&&!todo.size)toast('All wallpapers loaded')});
 function renderDash(){if(!S.admin)return;loadBox();const os=flatOrders(),ver=os.filter(o=>o.status==='verified'),pend=os.filter(o=>o.status==='pending');
  const inr=ver.filter(o=>o.cur==='INR').reduce((a,o)=>a+o.amount,0),units=ver.reduce((a,o)=>a+o.qty,0);
- $('#kpis').innerHTML=[['Raised (UPI)',rupee(inr)],['Copies sold',units],['Waiting to confirm',pend.length],['Drops live',walls.filter(w=>!w.retired).length]].map(([l,v])=>`<div class="card"><span class="small muted">${l}</span><b>${esc(v)}</b></div>`).join('');
+ $('#kpis').innerHTML=[['Sales (UPI)',rupee(inr)],['Copies sold',units],['Waiting to confirm',pend.length],['Drops live',walls.filter(w=>!w.retired).length]].map(([l,v])=>`<div class="card"><span class="small muted">${l}</span><b>${esc(v)}</b></div>`).join('');
  $('#d-orders').innerHTML=os.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Buyer</th><th>Items</th><th>Paid via</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>${os.map(o=>`<tr><td>${esc(new Date(o.at).toLocaleString())}</td><td>${esc(o.name)}<br><span class="small muted">${esc(o.contact)}</span></td><td>${o.items.map(i=>esc(i.qty+' × '+i.title)).join('<br>')}</td><td>${esc(o.method)}<br><code class="small">${esc(o.ref)}</code>${o.payTo?`<br><span class="small muted">to ${esc(o.payTo)}</span>`:''}</td><td class="n">${o.cur==='INR'?rupee(o.amount):esc(o.amount+' '+o.cur)}</td><td><span class="status s-${esc(o.status)}">${esc(o.status)}</span></td><td class="n">${o.status==='pending'?`<button class="pri" data-ok="${esc(o.id)}" data-u="${esc(o.uid)}">${CANSEND()?'Confirm &amp; send files':'Confirm paid'}</button> <button data-no="${esc(o.id)}" data-u="${esc(o.uid)}">Reject</button>`:o.status==='verified'?`<button data-mail="${esc(o.id)}" data-u="${esc(o.uid)}">${o.mail?'Send again':CANSEND()?'Send files':'Email files'}</button>${o.mail?`<br><span class="small muted">Sent to ${esc(o.mail.to)}<br>${esc(new Date(o.mail.at).toLocaleString())}</span>`:CANSEND()?'<br><span class="small muted">Files not emailed yet</span>':''}`:o.status==='refund'?`<span class="small">Sold out after paying. Refund it in Razorpay: <code>${esc(o.pay||o.ref)}</code></span>`:`<button data-edit="${esc(o.id)}" data-u="${esc(o.uid)}">Edit &amp; approve</button>`}${o.status==='pending'?` <button data-edit="${esc(o.id)}" data-u="${esc(o.uid)}">Edit</button>`:''}${o.auto?'<br><span class="small muted">paid online, checked automatically</span>':''}${o.edits?.length?'<br><span class="small muted">corrected by admin</span>':''}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Check the UTR or PayPal ID in your bank or PayPal app before confirming. Confirming issues the codes and unlocks the download${CANSEND()?', and emails the files to the buyer from your Gmail':''}.</p>`:'<div class="empty"><h3>No orders yet</h3><p class="muted">Orders show here the moment a buyer places one.</p></div>';
  const sales=ver.flatMap(o=>o.units.map(u=>({...u,o})));
  $('#d-sales').innerHTML=sales.length?`<div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Wallpaper</th><th>Sold to</th><th>Contact</th><th>Payment</th><th>Date</th><th>Downloaded</th></tr></thead><tbody>${sales.map(s=>`<tr><td><code>${esc(s.code)}</code></td><td>${esc(s.title)}</td><td>${esc(s.o.name)}</td><td>${esc(s.o.contact)}</td><td>${esc(s.o.method+' '+s.o.ref)}</td><td>${esc(new Date(s.o.at).toLocaleDateString())}</td><td>${s.o.downloaded.includes(s.code)?'Yes':'Not yet'}</td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:12px"><button id="cpCsv">Copy as CSV</button></div>`:'<div class="empty"><h3>No confirmed sales yet</h3></div>';
@@ -1173,8 +1175,8 @@ new MutationObserver(()=>reveal()).observe(document.querySelector('main'),{child
 const shown=new WeakMap();
 function countUp(el){const m=el.textContent.match(/^(₹?)([\d,]+)$/);if(!m||STILL)return;const to=+m[2].replace(/,/g,''),from=shown.get(el)??0;shown.set(el,to);if(from===to)return;el._c=true;const t0=performance.now(),dur=900;
  (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=m[1]+Math.round(from+(to-from)*e).toLocaleString('en-IN');if(k<1)requestAnimationFrame(f);else{el._c=false;if(el._next!=null){const n=el._next;el._next=null;el.textContent=n}}})(t0)}
-const cObs=new MutationObserver(ms=>{for(const m of ms){const el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||!['stLive','stLeft','stRaised'].includes(el.id))continue;if(el._c){if(!el._self)el._next=null;continue}countUp(el)}});
-['stLive','stLeft','stRaised'].forEach(id=>{const el=document.getElementById(id);el&&cObs.observe(el,{childList:true,characterData:true,subtree:true})});
+const cObs=new MutationObserver(ms=>{for(const m of ms){const el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||!['stLive','stLeft'].includes(el.id))continue;if(el._c){if(!el._self)el._next=null;continue}countUp(el)}});
+['stLive','stLeft'].forEach(id=>{const el=document.getElementById(id);el&&cObs.observe(el,{childList:true,characterData:true,subtree:true})});
 if(FINE&&!STILL){document.addEventListener('pointermove',e=>{const b=e.target.closest('.pri');document.querySelectorAll('.pri.mag').forEach(x=>{if(x!==b){x.classList.remove('mag');x.style.transform=''}});if(!b||b.disabled)return;const r=b.getBoundingClientRect();b.classList.add('mag');b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`},{passive:true});
  const orbs=document.querySelector('.orbs');if(orbs){addEventListener('scroll',()=>{orbs.style.translate=`0 ${-scrollY*.25}px`},{passive:true});document.querySelector('.libHead').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();orbs.style.rotate=`${((e.clientX-r.left)/r.width-.5)*8}deg`})}}
 const cc=$('#cartCount');new MutationObserver(()=>{cc.classList.remove('bump');void cc.offsetWidth;cc.classList.add('bump')}).observe(cc,{childList:true,characterData:true,subtree:true});
@@ -1188,7 +1190,7 @@ $('#qrPop').addEventListener('click',e=>{if(e.target.id==='qrPop')$('#qrPop').hi
 const STORE_URL=OWN?location.origin+location.pathname:'https://claude.ai/artifact/TZTC5nE6MTfZBLmSoJvXYr';let mailOrder=null;
 const okMail=v=>/^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$/i.test(v);
 function mailParts(o,unit,k){const all=o.units||[],units=unit?[unit]:all,n=all.length;
- const body=`Hi ${o.name||''},\n\nThank you for your purchase from ${S.cfg.name}! Your payment (UTR ${o.ref}) is confirmed.\n\nYour wallpapers for desktop, phone and tablet are attached, with your invoice.\n\n${units.map(u=>`• ${u.title}: authenticity code ${u.code}`).join('\n')}\n\nEach picture carries your code hidden inside it. You cannot see it, but the store can read it to prove the copy is yours: ${STORE_URL}#verify\nAll 5 files, PNG included, are also in My packs: ${STORE_URL}#purchases\n\nPersonal-use licence. Thank you for supporting charity.\n${S.cfg.name}`;
+ const body=`Hi ${o.name||''},\n\nThank you for your purchase from ${S.cfg.name}! Your payment (UTR ${o.ref}) is confirmed.\n\nYour wallpapers for desktop, phone and tablet are attached, with your invoice.\n\n${units.map(u=>`• ${u.title}: authenticity code ${u.code}`).join('\n')}\n\nEach picture carries your code hidden inside it. You cannot see it, but the store can read it to prove the copy is yours: ${STORE_URL}#verify\nAll 5 files, PNG included, are also in My packs: ${STORE_URL}#purchases\n\nPersonal-use licence. Thank you for your purchase.\n${S.cfg.name}`;
  return {to:$('#mTo').value.trim(),subject:`Your ${S.cfg.name} wallpaper${unit?': '+unit.title:n>1?'s':''} (order ${o.id}${unit&&n>1?', '+k+' of '+n:''})`,body}}
 function gmailUrl(o){const m=mailParts(o);return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(m.to)+'&su='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body)}
 async function copyText(t,el){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){if(el){el.focus();el.select();try{document.execCommand('copy');toast('Copied')}catch(e2){toast('Select the text and copy it')}}else toast('Select the text and copy it')}}
@@ -1263,10 +1265,10 @@ const LPALS={
  obsidian:{name:'Obsidian Oil',bg:0x090a0f,css:'#090a0f',ui:'dark',p:0xffffff,s:0xeab308,m:.9,r:.1,c:1,l1:0x818cf8,l2:0xf472b6,l3:0xfbbf24,pt:0xfbbf24,wave:[0x1e1b4b,0x7c3aed,0xec4899,0xf59e0b,0x06b6d4],ws:1.1,env:['#0f172a','#312e81','#831843','#78350f','#1e1b4b'],sw:'linear-gradient(135deg,#0d0f14,#eab308,#ec4899)'},
  ocean:{name:'Ocean & Coral',bg:0xeaf6fb,css:'#eaf6fb',ui:'light',p:0xffffff,s:0x2fa9c9,m:.6,r:.16,c:1,l1:0xffffff,l2:0xff7361,l3:0x38bdf8,pt:0x2fa9c9,wave:[0xe0f7ff,0x67d0e6,0x1a86a8,0xff9a8a,0xff7361],ws:.9,env:['#ffffff','#d5eef7','#7cc6dc','#1a86a8','#ffffff'],sw:'linear-gradient(135deg,#ffffff,#2fa9c9 50%,#ff7361)'},
  alabaster:{name:'Alabaster & Gold',bg:0xf4f1ea,css:'#f4f1ea',ui:'light',p:0xffffff,s:0xd4af37,m:.72,r:.14,c:1,l1:0xfff5e4,l2:0xd4af37,l3:0xc7d2fe,pt:0xc59b27,wave:[0xfff8eb,0xfde68a,0xfbcfe8,0xbae6fd,0xd4af37],ws:.9,env:['#ffffff','#f5efe2','#e4d5b7','#c8b696','#ffffff'],sw:'linear-gradient(135deg,#f4f1ea,#d4af37)'}};
-const LDEF={form:'monolith',palette:'ocean',speed:1.9,light:1.8,camera:'parallax',reel:true,kick:'Limited editions · Authenticity codes',title:'',sub:'Numbered wallpapers, one edition at a time',tag:'Each wallpaper is released in a fixed number of copies, and every copy carries its own authenticity code. ₹20 per art, all to charity.',about:''};
-const ABOUT_DEF=`We started this store with a simple idea: a wallpaper can be collected, not just downloaded.\n\nEvery drop is released in a small, fixed number of copies. When you buy one, it is registered to you with a unique authenticity code, and every picture in your pack carries that code hidden inside it. You cannot see it, but our Verify page can read it from the picture.\n\nEach pack has 5 wallpapers: desktop in 4K and phone, each in PNG and JPG, plus a tablet JPG.\n\nA copy costs ₹20, and the money goes to charity. If you own a copy, you can also offer it to other members on the Bid page.`;
+const LDEF={form:'monolith',palette:'ocean',speed:1.9,light:1.8,camera:'parallax',reel:true,kick:'Limited editions · Authenticity codes',title:'',sub:'Only 50 copies of each. Own yours for ₹20.',tag:'Five files for your phone, tablet and desktop, with an authenticity code that is yours alone. When the last copy sells, it is never sold again.',about:''};
+const ABOUT_DEF=`We started this store with a simple idea: a wallpaper can be collected, not just downloaded.\n\nEvery drop is released in a small, fixed number of copies. When you buy one, it is registered to you with a unique authenticity code, and every picture in your pack carries that code hidden inside it. You cannot see it, but our Verify page can read it from the picture.\n\nEach pack has 5 wallpapers: desktop in 4K and phone, each in PNG and JPG, plus a tablet JPG.\n\nA copy costs ₹20. If you own a copy, you can also offer it to other members on the Bid page.`;
 let LST={...LDEF},LG=null;
-function lText(){const t=LST.title||S.cfg.name||'Limited Drops';$('#lKick').textContent=LST.kick||'';$('#lTitle').textContent=t;$('#lSub').textContent=LST.sub||'';$('#lTag').textContent=LST.tag||'';
+function lText(){const t=LST.title||S.cfg.name||'Limited Drops';$('#lKick').textContent=LST.kick||'';$('#lTitle').textContent=t;$('#lSub').textContent=LST.sub===LDEF.sub?LDEF.sub.replace('50',CAP):LST.sub||'';$('#lTag').textContent=LST.tag||'';
  $('#aboutTitle').textContent='About '+(S.cfg.name||'Limited Drops');const body=$('#aboutBody');body.innerHTML='';(LST.about||ABOUT_DEF).split(/\n\s*\n/).forEach(par=>{const p=document.createElement('p');p.textContent=par.trim();if(p.textContent)body.appendChild(p)});
  $('#lPreset').textContent=`Sculpture: ${(LFORMS[LST.form]||LFORMS.circle)[0]} · ${(LPALS[LST.palette]||LPALS.noirCherry).name}`;
  const land=$('#land');land.classList.toggle('reel',!!LST.reel);land.classList.toggle('noreel',!LST.reel);$('#reelWrap').hidden=!LST.reel}
@@ -1409,7 +1411,7 @@ function showStudioBtn(){document.body.classList.toggle('adm',adminOK);$('#stuBt
 /* ---------- routing ---------- */
 const VIEWS=['account','home','story','shop','cart','auctions','purchases','verify','dashboard'];
 const BIDS_LIVE=false;const AUC=()=>true;const bidsOpen=()=>BIDS_LIVE||OWN||S.mode==='demo';
-const SEC=['drops','about','compare','how','charity','authentic'];
+const SEC=['drops','about','compare','how','value','authentic'];
 function route(){let h=location.hash.slice(1);const sec=SEC.includes(h)?h:null;if(sec)h='shop';if(!h)h='home';if(!VIEWS.includes(h)||(h==='dashboard'&&!S.admin)||(h==='auctions'&&!AUC()))h='shop';$('#q').hidden=h!=='shop';const fresh=$('#v-'+h).hidden;VIEWS.forEach(v=>{const el=$('#v-'+v),was=el.hidden;el.hidden=v!==h;if(!el.hidden&&was&&!STILL){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}});document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#crumbHere').textContent={account:'Account',home:'Home',story:'About',shop:'Drops',cart:'Cart',auctions:'Bid',purchases:'My packs',verify:'Verify',dashboard:'Dashboard'}[h];if(sec)requestAnimationFrame(()=>document.getElementById(sec).scrollIntoView({behavior:'smooth'}));else if(h!=='shop'||fresh)scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);
