@@ -2,6 +2,9 @@
 (() => {
   const C = window.PD_CONFIG || {};
   if (!C.supabaseUrl || /YOUR-/.test(C.supabaseUrl + C.supabaseKey)) return; // no keys yet: the store opens in preview mode
+  // someone arriving from the link in a sign-in email. Read before Supabase clears it from the address
+  const back = new URLSearchParams(location.hash.slice(1));
+  const link = back.has('access_token') ? back.get('type') || 'link' : back.has('error_code') || back.has('error_description') ? 'error' : '';
   const sb = supabase.createClient(C.supabaseUrl, C.supabaseKey);
   window.PD_LIVE = true;
   const must = ({ data, error }) => { if (error) throw error; return data; };
@@ -56,7 +59,7 @@
     return sb.storage.from('masters').createSignedUrl(n, 300).then(must).then(d => d.signedUrl);
   };
   window.PD_AUTH = {
-    google: !!C.google,
+    google: !!C.google, link,
     code: async (email, isNew) => must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: isNew } })),
     verify: async (email, token, type) => must(await sb.auth.verifyOtp({ email, token, type })),
     password: async (email, password) => must(await sb.auth.signInWithPassword({ email, password })),
