@@ -60,10 +60,10 @@
   };
   window.PD_AUTH = {
     google: !!C.google, link,
-    code: async (email, isNew) => must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: isNew } })),
+    code: async (email, isNew) => must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: isNew, emailRedirectTo: location.origin + '/' } })),
     verify: async (email, token, type) => must(await sb.auth.verifyOtp({ email, token, type })),
     password: async (email, password) => must(await sb.auth.signInWithPassword({ email, password })),
-    reset: async email => must(await sb.auth.resetPasswordForEmail(email)),
+    reset: async email => must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' })),
     setPassword: async password => must(await sb.auth.updateUser({ password, data: { pw_set: true } })),
     saveProfile: async ({ name, phone }) => {
       const { data: { session } } = await sb.auth.getSession();
