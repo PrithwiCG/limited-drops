@@ -14,7 +14,12 @@
     if (p.startsWith('codes/') && !me?.canEdit) return must(await sb.rpc('verify_code', { c: p.slice(6) }));
     return must(await sb.from('docs').select('data').eq('path', p).maybeSingle())?.data ?? null;
   };
-  const list = async c => must(await sb.from('docs').select('path,data').eq('coll', c).order('path').limit(1000));
+  const list = async c => {
+    const q = sb.from('docs').select('path,data').eq('coll', c).order('path').limit(1000);
+    if (c !== 'wallpapers') return must(await q);
+    const [rows, h] = await Promise.all([q, sb.rpc('held')]), held = h.data || {}; // single copies whose payment is being checked
+    return must(rows).map(r => { const n = held[r.path.slice(11)]; return n ? { ...r, data: { ...r.data, held: n } } : r; });
+  };
   // live updates: check every 30 seconds, and at once after a save
   const watch = (load, cb, fail) => {
     let last, on = true, bad = false;
@@ -22,6 +27,7 @@
     subs.add(run); run(); const h = setInterval(() => document.hidden || run(), 30000);
     return () => { on = false; subs.delete(run); clearInterval(h); };
   };
+  window.PD_FRESH = () => Promise.all([...subs].map(f => f()));
   const snap = v => ({ exists: v !== null, data: () => v });
   const db = {
     doc: p => ({
@@ -77,7 +83,7 @@
   window.PD_AUC = {
     list: () => auc('list'), check: code => auc('check', { p_code: code }), create: a => auc('create', a),
     bid: (id, amount) => auc('bid', { p_id: id, p_amount: amount }), ref: (id, what, ref) => auc('ref', { p_id: id, p_what: what, p_ref: ref }),
-    received: id => auc('received', { p_id: id }), cancel: id => auc('cancel', { p_id: id }), release: id => auc('release', { p_id: id }), transfer: id => auc('transfer', { p_id: id })
+    review: (id, ok) => auc('review', { p_id: id, p_ok: ok }), received: id => auc('received', { p_id: id }), cancel: id => auc('cancel', { p_id: id }), release: id => auc('release', { p_id: id }), transfer: id => auc('transfer', { p_id: id })
   };
   // the two server functions: pay (Razorpay) and send-pack (email)
   const call = async (name, body) => {
