@@ -72,6 +72,13 @@
     googleSignIn: async () => must(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })),
     out: () => sb.auth.signOut()
   };
+  // the Bid page: every rule is checked by the database (2-supabase/auction.sql)
+  const auc = async (fn, args) => must(await sb.rpc('auction_' + fn, args));
+  window.PD_AUC = {
+    list: () => auc('list'), check: code => auc('check', { p_code: code }), create: a => auc('create', a),
+    bid: (id, amount) => auc('bid', { p_id: id, p_amount: amount }), ref: (id, what, ref) => auc('ref', { p_id: id, p_what: what, p_ref: ref }),
+    received: id => auc('received', { p_id: id }), cancel: id => auc('cancel', { p_id: id }), release: id => auc('release', { p_id: id }), transfer: id => auc('transfer', { p_id: id })
+  };
   // the two server functions: pay (Razorpay) and send-pack (email)
   const call = async (name, body) => {
     const { data, error } = await sb.functions.invoke(name, { body });

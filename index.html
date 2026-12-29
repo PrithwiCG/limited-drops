@@ -367,40 +367,52 @@ nav a{display:inline-flex;align-items:center;gap:6px}
 <section id="v-auctions" class="view band" hidden><div class="wrap">
 <style>
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-top:16px}
-.auc{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
-.auc canvas{width:100%;aspect-ratio:9/16;border-radius:12px;display:block;user-select:none}
+.auc{display:grid;gap:8px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.auc .pic{position:relative}.auc canvas{width:100%;aspect-ratio:4/5;border-radius:12px;display:block;user-select:none}.auc h3{margin:0}
+.ver{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:var(--deep);color:#fff;font-size:12.5px;font-weight:600}
 .big{font:800 24px Inter,sans-serif;color:var(--acc)}.tl{font-variant-numeric:tabular-nums;white-space:nowrap}
-.feeBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0 6px}.feeBox div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.feeBox b{display:block;font-size:20px;color:var(--acc)}.feeBox span{font-size:13px;color:var(--mute)}
+.auc form{display:flex;gap:8px}.auc form input{flex:1;min-width:0;width:90px}.auc .lead{color:#17663a;font-weight:700}
+.bidTop{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}.bidTop p{max-width:60ch;margin:8px 0 0}
+.feeBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 6px}.feeBox div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.feeBox b{display:block;font-size:20px;color:var(--acc)}.feeBox span{font-size:13px;color:var(--mute)}
+.cats{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}.cats button{flex:none;border-radius:999px}.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.cats span{opacity:.65;margin-left:4px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}.chk li{display:flex;gap:10px;align-items:center;color:var(--mute)}.chk li::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 Inter,sans-serif}
+.chk .ok{color:var(--ink)}.chk .ok::before{content:'✓';background:#17663a;border-color:#17663a;color:#fff}.chk .no{color:var(--acc);font-weight:600}.chk .no::before{content:'×';background:var(--acc);border-color:var(--acc);color:#fff}
+.seg{display:flex;gap:8px}.seg label{flex:1;display:block;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:block;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:12px;font-weight:650;background:var(--bg)}.seg small{display:block;font-weight:400;color:var(--mute)}.seg input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.sellp{display:flex;gap:14px;align-items:center}.sellp canvas{width:72px;aspect-ratio:4/5;border-radius:10px;flex:none}
 .stepTabs{display:flex;gap:6px;margin-top:10px}.stepTabs span{flex:1;text-align:center;font-size:13px;font-weight:700;padding:8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}.stepTabs .on{background:var(--cta);border-color:var(--cta);color:var(--on)}.stepTabs .done{color:var(--ink)}
 .split2{display:grid;gap:8px;margin-top:8px}.split2 .payrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
-.acols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:28px}
-@media(max-width:860px){.acols{grid-template-columns:1fr}}
+.acols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:start}.acols .form{display:grid;gap:14px;margin-top:12px}.acols fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}.mi{padding:12px 0;border-bottom:1px solid var(--line)}
+#aucGate a{color:var(--acc);font-weight:600}
+@media(max-width:860px){.feeBox{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.feeBox div{padding:10px}.feeBox b{font-size:14.5px;line-height:1.25}.feeBox span{font-size:12px;line-height:1.35;display:block;margin-top:4px}.acols{grid-template-columns:1fr}.agrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}.auc{padding:9px}.auc form{flex-direction:column}.auc form input{width:100%}}
 </style>
-  <h2>Bid on wallpapers</h2>
-  <p class="muted" style="max-width:70ch">Own a copy? Put it up for bids. You prove it's yours with its authenticity code and the UTR from your purchase, then set your own price. The highest bid when the timer ends wins.</p>
-  <div class="feeBox"><div><b>10%</b><span>website fee, paid to the store</span></div><div><b>90%</b><span>paid straight to the seller's UPI ID</span></div><div><b>Code moves</b><span>to the winner once both payments are checked</span></div></div>
-  <p class="muted small" id="aucGate" hidden>Sign in to bid or list a copy.</p>
-  <h3 style="margin-top:22px">Live now</h3>
+  <div class="bidTop"><div><h2 style="margin:0">Buy and sell rare copies</h2><p class="muted">Own a wallpaper from this store? Sell your copy here. Choose a category, set your own price, and we check that it is genuine by itself.</p></div><button class="pri" id="aNew">＋ Create auction</button></div>
+  <div class="feeBox"><div><b>Your price</b><span>take bids, or sell at one fixed price</span></div><div><b>Auto-checked</b><span>we read the hidden code in your picture</span></div><div><b>10% commission</b><span>to the store. The seller gets 90% of the final price.</span></div></div>
+  <p class="muted small" id="aucGate" hidden></p>
+  <h3 style="margin-top:22px">On sale now</h3>
+  <div class="cats" id="aCats" role="group" aria-label="Category"></div>
   <div class="agrid" id="aLive"></div>
   <div class="acols">
-    <div class="card" id="aListCard"><h3>Put your copy up for bids</h3>
-      <form class="form" id="aForm" style="margin-top:12px">
-        <label>Upload any picture from your download<input id="aImg" type="file" accept="image/*" required></label>
-        <p class="small muted" style="margin:-4px 0 0">We read the hidden code inside the picture and fill in the details for you.</p>
-        <p class="small" id="aProof" role="status" style="margin:0"></p>
-        <label>Authenticity code<input id="aCode" list="aCodes" required autocapitalize="characters" placeholder="WP-ABCD-K7Q2MX-R" style="text-transform:uppercase"><datalist id="aCodes"></datalist></label>
-        <label>Payment reference of your purchase<input id="aUtr" required placeholder="Filled in from your picture"></label>
-                        <div class="row"><label style="flex:1">Your price, starting bid (₹)<input id="aStart" type="number" min="20" value="50" required></label><label style="flex:1">Minimum raise (₹)<input id="aInc" type="number" min="1" value="10" required></label></div>
-        <p class="small" id="aSplit" style="margin:0"></p>
-        <label>Runs for<select id="aDur"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="72">3 days</option><option value="168">7 days</option></select></label>
-        <label>Your UPI ID (you receive 90% here)<input id="aUpi" placeholder="yourname@okaxis" required></label>
-        <button class="pri" id="aGo">List for bids</button><p class="small" id="aMsg"></p>
+    <div class="card" id="aListCard"><h3>Create an auction</h3>
+      <form class="form" id="aForm">
+        <label>1. Add a picture from your pack<input id="aImg" type="file" accept="image/*" required></label>
+        <ul class="chk" id="aChk" role="status"></ul>
+        <fieldset id="aStep2" hidden>
+          <div class="sellp"><canvas id="aPrev"></canvas><div><strong id="aTitle"></strong><br><span class="small muted" id="aCopy"></span></div></div>
+          <label>2. Category<select id="aCat"></select></label>
+          <div><span class="small" style="font-weight:600">3. How do you want to sell?</span><div class="seg" style="margin-top:6px"><label><input type="radio" name="aKind" value="bid" checked><span>Take bids<small>highest bid wins</small></span></label><label><input type="radio" name="aKind" value="fixed"><span>Fixed price<small>first buyer gets it</small></span></label></div></div>
+          <div class="row"><label style="flex:1"><span id="aPriceL">Starting price (₹)</span><input id="aStart" type="number" inputmode="numeric" min="20" max="100000" step="1" value="50" required></label><label style="flex:1" id="aIncL">Minimum raise (₹)<input id="aInc" type="number" inputmode="numeric" min="1" max="10000" step="1" value="10"></label></div>
+          <p class="small" id="aSplit" style="margin:0"></p>
+          <label>Runs for<select id="aDur"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>1 day</option><option value="72">3 days</option><option value="168">7 days</option><option value="720">30 days</option></select></label>
+          <label>Your UPI ID, for your 90%<input id="aUpi" placeholder="yourname@okaxis" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+          <p class="small muted" style="margin:0">Only the person who wins sees your UPI ID.</p>
+          <button class="pri" id="aGo">Put it on sale</button>
+        </fieldset><p class="small" id="aMsg" role="status" style="margin:0"></p>
       </form>
     </div>
-    <div class="card"><h3>My listings and wins</h3><div id="aMine"></div></div>
+    <div class="card"><h3>My sales and wins</h3><div id="aMine"></div></div>
   </div>
-  <h3 style="margin-top:28px">Recently ended</h3>
-  <div class="agrid" id="aEnded"></div>
+  <div id="aEndedBox"><h3 style="margin-top:28px">Recently sold</h3>
+  <div class="agrid" id="aEnded"></div></div>
 </div></section>
 
 <section id="v-account" class="view band" hidden><div class="wrap" style="max-width:520px">
@@ -447,7 +459,7 @@ nav a{display:inline-flex;align-items:center;gap:6px}
   <div class="row" style="justify-content:space-between"><h2>Dashboard</h2><span class="row"><span class="small muted" id="gWho"></span><button id="gOut">Log out</button></span></div>
   <div class="kpis" id="kpis"></div>
   <div class="tabs" role="group" aria-label="Dashboard sections" id="dTabs">
-    <button data-t="orders" aria-pressed="true">Orders</button><button data-t="sales" aria-pressed="false">Who bought</button><button data-t="walls" aria-pressed="false">Wallpapers</button><button data-t="xfer" aria-pressed="false">Bid transfers</button><button data-t="settings" aria-pressed="false">Payments setup</button>
+    <button data-t="orders" aria-pressed="true">Orders</button><button data-t="sales" aria-pressed="false">Who bought</button><button data-t="walls" aria-pressed="false">Wallpapers</button><button data-t="xfer" aria-pressed="false">Bid sales</button><button data-t="settings" aria-pressed="false">Payments setup</button>
   </div>
   <div id="d-orders"></div>
   <div id="d-sales" hidden></div>
@@ -945,15 +957,15 @@ $('#orderForm').addEventListener('submit',async e=>{e.preventDefault();if(AUTOPA
 /* ---------- my packs ---------- */
 let myOrders=null,myGrants=null;
 function renderMine(){const box=$('#myOrders');if(!S.uid){box.innerHTML='<p class="muted">Sign in to see your packs.</p>';return}const wins=Object.entries(myGrants?.orders||{}).filter(([k])=>k.startsWith('A-')).map(([k,g])=>({id:k,at:g.at,method:'Auction',ref:'',amount:g.amount||0,cur:'INR',items:(g.units||[]).map(u=>({qty:1,title:u.title}))}));const list=[...(myOrders?.list||[]),...wins].sort((a,b)=>b.at-a.at);
- if(!list.length){box.innerHTML='<div class="empty"><h3>No orders yet</h3><a class="btn pri" href="#shop">Browse drops</a></div>';return}const done=myOrders.downloaded||[];
+ if(!list.length){box.innerHTML='<div class="empty"><h3>No orders yet</h3><a class="btn pri" href="#shop">Browse drops</a></div>';return}const done=myOrders?.downloaded||[];
  box.innerHTML=list.map(o=>{const g=myGrants?.orders?.[o.id],st=g?.status||'pending';return `<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>Order ${esc(o.id)}</h3><span class="status s-${esc(st)}">${st==='verified'?'Paid — ready':st==='rejected'?'Payment not found':st==='refund'?'Sold out. Refund on its way':'Waiting for confirmation'}</span></div>
  <p class="small muted">${esc(new Date(o.at).toLocaleString())} · ${esc(o.method)} · UTR <strong>${esc(o.ref||(myGrants?.orders?.[o.id]?.ref)||'—')}</strong> · <span class="price">${o.cur==='INR'?rupee(o.amount):esc(o.amount+' '+o.cur)}</span></p>
- ${st==='verified'?`<div class="scroll"><table class="stack"><thead><tr><th>Wallpaper</th><th>Code</th><th></th></tr></thead><tbody>${(g.units||[]).map(u=>`<tr><td>${esc(u.title)}</td><td><code>${esc(u.code)}</code></td><td class="n"><button class="${done.includes(u.code)?'':'pri'}" data-dl="${esc(u.code)}" data-o="${esc(o.id)}">${done.includes(u.code)?'Download again':'Download 5 wallpapers'}</button></td></tr>`).join('')}</tbody></table></div>${g.mail?`<p class="small muted">Files emailed to ${esc(g.mail.to)} on ${esc(new Date(g.mail.at).toLocaleDateString())}. Check spam too.</p>`:''}`:`<p class="small">${o.items.map(i=>esc(i.qty+' × '+i.title)).join(', ')}</p>`}</div>`}).join('')}
+ ${st==='verified'&&!(g.units||[]).length?'<p class="small muted">You sold this copy on the Bid page.</p>':st==='verified'?`<div class="scroll"><table class="stack"><thead><tr><th>Wallpaper</th><th>Code</th><th></th></tr></thead><tbody>${(g.units||[]).map(u=>`<tr><td>${esc(u.title)}</td><td><code>${esc(u.code)}</code></td><td class="n"><button class="${done.includes(u.code)?'':'pri'}" data-dl="${esc(u.code)}" data-o="${esc(o.id)}">${done.includes(u.code)?'Download again':'Download 5 wallpapers'}</button></td></tr>`).join('')}</tbody></table></div>${g.mail?`<p class="small muted">Files emailed to ${esc(g.mail.to)} on ${esc(new Date(g.mail.at).toLocaleDateString())}. Check spam too.</p>`:''}`:`<p class="small">${o.items.map(i=>esc(i.qty+' × '+i.title)).join(', ')}</p>`}</div>`}).join('')}
 $('#myOrders').addEventListener('click',async e=>{const b=e.target.closest('[data-dl]');if(!b)return;const g=myGrants.orders[b.dataset.o],u=g.units.find(x=>x.code===b.dataset.dl);b.disabled=true;
  try{const z=await makeZip([u],orderFor(u));progDone();await saveBlob(z.name,z.blob);if(!(myOrders?.downloaded||[]).includes(u.code))await markDown([u.code])}catch(err){toast(err.message||'Download cancelled')}finally{progDone();b.disabled=false}});
 
 function orderFor(u){if(u.order)return u.order;const e=Object.entries(myGrants?.orders||{}).find(([k,g])=>(g.units||[]).some(x=>x.code===u.code));if(!e)return null;const [oid,g]=e;const o=(myOrders?.list||[]).find(x=>x.id===oid);return o?{...o,units:g.units}:{id:oid,name:S.me?.name||'',contact:S.me?.email||'',method:g.via==='auction'?'Bid purchase':'UPI',ref:g.ref||'',amount:g.amount||S.cfg.price,qty:(g.units||[]).length||1,at:g.at,items:(g.units||[]).map(x=>({title:x.title,qty:1})),units:g.units}}
-function makeInvoice(o){const units=o.units||[],price=S.cfg.price||20,qty=o.qty||units.length||1,base=price*qty,paid=+o.amount||base,extra=(!o.cur||o.cur==='INR')?Math.max(0,paid-base):0,inv='INV-'+String(o.id||'').replace(/^O/,''),dt=new Date(o.at||Date.now());
+function makeInvoice(o){const resale=String(o.id||'').startsWith('A-'),units=o.units||[],qty=o.qty||units.length||1,price=resale&&+o.amount?+o.amount/qty:S.cfg.price||20,base=price*qty,paid=+o.amount||base,extra=(!o.cur||o.cur==='INR')?Math.max(0,paid-base):0,inv='INV-'+String(o.id||'').replace(/^O/,''),dt=new Date(o.at||Date.now());
  const rows=units.length?units.map(u=>[u.title,u.code,'1',price]):(o.items||[]).map(i=>[i.title,'-',String(i.qty),price*i.qty]);
  const J=window.jspdf&&window.jspdf.jsPDF;
  if(J){const d=new J({unit:'pt',format:'a4'}),W=595,M=48;let y;
@@ -969,7 +981,7 @@ function makeInvoice(o){const units=o.units||[],price=S.cfg.price||20,qty=o.qty|
   if(extra>0){y+=24;d.text('Extra support for the store',M+10,y);d.text('INR '+extra.toFixed(2),W-M-10,y,{align:'right'});d.line(M,y+10,W-M,y+10)}
   y+=40;d.setFont('helvetica','bold');d.setFontSize(13);d.text('Total paid',W-M-170,y);d.setTextColor(226,73,47);d.text((o.cur&&o.cur!=='INR')?paid+' '+o.cur:'INR '+paid.toFixed(2),W-M-10,y,{align:'right'});
   y+=50;d.setTextColor(90,90,98);d.setFont('helvetica','normal');d.setFontSize(9.5);
-  ['Personal-use licence for each wallpaper listed above. Each picture carries its authenticity code hidden','inside it. You cannot see it, but the store can read it to prove the copy is yours.','This is a computer-generated receipt and needs no signature.','Check any code on the Verify page of the store.'+(o.edits&&o.edits.length?' Details corrected by the store after manual validation.':'')].forEach(t=>{d.text(t,M,y);y+=14});
+  ['Personal-use licence for each wallpaper listed above. Each picture carries its authenticity code hidden','inside it. You cannot see it, but the store can read it to prove the copy is yours.',...(resale?['Bought from another member on the Bid page. The price includes the store\'s 10% commission; the seller received 90%.']:[]),'This is a computer-generated receipt and needs no signature.','Check any code on the Verify page of the store.'+(o.edits&&o.edits.length?' Details corrected by the store after manual validation.':'')].forEach(t=>{d.text(t,M,y);y+=14});
   return {name:'INVOICE.pdf',data:d.output('blob')}}
  const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${inv}</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:720px;margin:40px auto;color:#111}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.r{text-align:right}</style></head><body><h1>${esc(S.cfg.name)}</h1><p><b>Invoice ${esc(inv)}</b> · ${esc(dt.toLocaleDateString('en-IN'))}</p><p>Billed to: ${esc(o.name)} (${esc(o.contact)})<br>Order: ${esc(o.id)} · ${esc(o.method)} · UTR ${esc(o.ref)}</p><table><tr><th>Wallpaper</th><th>Code</th><th>Qty</th><th class="r">Amount</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r">₹${(+r[3]).toFixed(2)}</td></tr>`).join('')}${extra>0?`<tr><td colspan="3">Extra support for the store</td><td class="r">₹${extra.toFixed(2)}</td></tr>`:''}<tr><th colspan="3">Total paid</th><th class="r">₹${paid.toFixed(2)}</th></tr></table><p>Personal-use licence. Computer-generated receipt.</p></body></html>`;
  return {name:'INVOICE.html',data:new Blob([h],{type:'text/html'})}}
@@ -1078,47 +1090,47 @@ $('#setForm').addEventListener('submit',async e=>{e.preventDefault();const upi=$
  const v={name:$('#sName').value.trim()||'Limited Drops',price:Math.max(1,+$('#sPrice').value||20),upi,upiG,testEmail:$('#sTest').value.trim(),payee:$('#sPayee').value.trim(),pp:$('#sPp').value.trim().replace(/^.*paypal\.me\//i,'').replace(/\W/g,''),ppCur:$('#sPpCur').value,ppPrice:Math.max(.01,+$('#sPpPrice').value||.25)};
  try{await A.set('config/store',v);$('#setMsg').textContent='Saved ✓'}catch(err){$('#setMsg').textContent='Could not save: '+(err.code||err.message)}});
 
-/* ---------- auctions ---------- */
-let listings=[],bidsAll=[];const FEE=.10,feeOf=x=>Math.ceil(x*FEE),netOf=x=>x-feeOf(x);const now=()=>Date.now();
+/* ---------- Bid page: members sell copies they own. The database decides prices, winners and the 10% commission ---------- */
+const AUCS=window.PD_AUC||null,ACATS={'3d':'3D',art:'Art',nature:'Nature',animated:'Animation',cartoon:'Cartoon',mechanical:'Mechanical'};
+let auc=[],aSkew=0,aCat='all',aOK=null,aJson='',aHeld=false;const now=()=>Date.now()+aSkew;
+const inr=n=>Number.isInteger(+n)?rupee(n):'₹'+(+n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),feeOf=x=>Math.round(x*10)/100,netOf=x=>Math.round(x*90)/100;
 const fmtLeft=ms=>{if(ms<=0)return 'Ended';const s=Math.floor(ms/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m ${String(x).padStart(2,'0')}s`};
-function aucs(){return listings.flatMap(d=>Object.entries(d.items||{}).map(([aid,a])=>({...a,aid,seller:d.id})))}
-function bidsFor(a){return bidsAll.flatMap(d=>{const b=d.items?.[a.aid];return b&&b.at<=a.endsAt&&b.amount>=a.start?[{...b,uid:d.id}]:[]}).sort((x,y)=>y.amount-x.amount||x.at-y.at)}
-function aState(a){if(a.status==='cancelled'||a.status==='transferred'||a.status==='paid')return a.status;return now()<a.endsAt?'live':'ended'}
-let names={};async function resolveNames(ids){if(S.user&&ids.length){try{const ps=await S.user.profiles([...new Set(ids)]);for(const k in ps)names[k]=ps[k].name||names[k]}catch(e){}}}
-const nm=id=>id===S.uid?'You':(names[id]||'Member');
-function ownedUnits(){return Object.values(myGrants?.orders||{}).filter(g=>g.status==='verified').flatMap(g=>g.units||[])}
-async function renderAuctions(){const all=aucs();await resolveNames([...all.map(a=>a.seller),...bidsAll.map(b=>b.id)]);
- if(!bidsOpen()){$('#aucGate').hidden=false;$('#aucGate').innerHTML='<strong>Bidding opens soon.</strong> You\'ll be able to list a copy you own and bid on other members\' copies here.'+(adminOK?' <br><span style="color:var(--acc)">Admin: turn off the public link in Share for a minute and ask Claude to switch bidding on.</span>':'');$('#aListCard').hidden=true}else{$('#aucGate').hidden=!!S.uid;$('#aucGate').textContent='Sign in to bid or list a copy.';$('#aListCard').hidden=!S.uid}
- const card=(a,live)=>{const bs=bidsFor(a),top=bs[0],next=top?top.amount+a.inc:a.start,mine=a.seller===S.uid;return `<article class="auc"><canvas data-aw="${esc(a.wid)}"></canvas>
-  <div class="row" style="justify-content:space-between"><h3>${esc(a.title)}</h3><span class="tl small" data-end="${esc(a.endsAt)}">${fmtLeft(a.endsAt-now())}</span></div>
-  <span class="small muted">Copy ${esc(a.code.slice(0,8))}… · seller ${esc(nm(a.seller))}</span>
-  <div class="row" style="justify-content:space-between"><span class="big price">${rupee(top?top.amount:a.start)}</span><span class="small muted">${top?esc(bs.length+' bid'+(bs.length>1?'s':'')+' · top: '+nm(top.uid)):'Starting bid'}</span></div>
-  <span class="small muted">Includes 10% website fee · seller receives 90%</span>
-  ${live&&!mine&&S.uid?`<form class="row" data-bid="${esc(a.aid)}"><input type="number" min="${next}" value="${next}" style="flex:1;width:90px" aria-label="Your bid"><button class="pri">Bid</button></form>`:live&&mine?'<span class="small muted">Your listing</span>':!live?`<span class="small">${top?'Won by '+esc(nm(top.uid))+' for '+rupee(top.amount):'No bids'}</span>`:''}</article>`};
- const live=all.filter(a=>aState(a)==='live').sort((x,y)=>x.endsAt-y.endsAt),ended=all.filter(a=>aState(a)!=='live'&&a.status!=='cancelled').sort((x,y)=>y.endsAt-x.endsAt).slice(0,12);
- $('#aLive').innerHTML=live.length?live.map(a=>card(a,true)).join(''):'<div class="empty" style="grid-column:1/-1"><h3>No live bids</h3><p class="muted">Own a copy? Upload its picture to list it, and let members bid.</p></div>';
- $('#aEnded').innerHTML=ended.length?ended.map(a=>card(a,false)).join(''):'<p class="muted">Nothing has ended yet.</p>';
+const ownedUnits=()=>Object.values(myGrants?.orders||{}).filter(g=>g.status==='verified').flatMap(g=>g.units||[]);
+async function loadAuc(force){if(!AUCS)return;let r;try{r=await AUCS.list()}catch(e){return}aSkew=r.now-Date.now();const j=JSON.stringify(r.items);if(j===aJson&&!force)return;aJson=j;auc=r.items;
+ /* never wipe a price someone is typing */
+ const f=document.activeElement;if(!force&&f&&f.matches('#aLive input,#aMine input')){aHeld=true;return}renderAuctions();renderXfer()}
+$('#v-auctions').addEventListener('focusout',()=>setTimeout(()=>{if(aHeld&&!document.activeElement?.matches('#aLive input,#aMine input')){aHeld=false;renderAuctions()}},200));
+const aDo=async(fn,ok)=>{try{const r=await fn();if(ok)toast(typeof ok==='function'?ok(r):ok);await loadAuc(true);return true}catch(e){toast(e?.message||'That did not work. Try again.');await loadAuc(true);return false}};
+function renderAuctions(){const gate=$('#aucGate');
+ if(!AUCS){gate.hidden=false;gate.innerHTML='<strong>Buying and selling copies happens on our main website.</strong> <a href="https://limited-drops.pages.dev/#auctions" target="_blank" rel="noopener">Open limited-drops.pages.dev</a>';$('#aListCard').parentElement.hidden=$('#aNew').hidden=$('#aEndedBox').hidden=true;$('#aLive').innerHTML='';return}
+ gate.hidden=!!S.uid;gate.innerHTML='<a href="#account">Sign in with Gmail</a> to bid, buy or sell.';$('#aListCard').hidden=!S.uid;
+ const card=a=>{const live=a.status==='live',fixed=a.kind==='fixed',next=a.top?a.top+a.step:a.price,shown=live?(a.top||a.price):a.amount;return `<article class="auc"><div class="pic"><canvas data-aw="${esc(a.wid)}" role="img" aria-label="${esc(a.title)}"></canvas><span class="chip">${esc(ACATS[a.cat]||'Art')}</span><span class="ver">✓ Genuine</span></div>
+  <h3>${esc(a.title)}</h3>
+  <div class="row" style="justify-content:space-between;gap:4px 10px"><span class="big price">${inr(shown)}</span>${live?`<span class="tl small" data-end="${esc(a.endsAt)}">${fmtLeft(a.endsAt-now())}</span>`:'<span class="small muted">Sold</span>'}</div>
+  <span class="small muted">${!live?(fixed?'Fixed price':a.bids+' bid'+(a.bids>1?'s':'')):fixed?'Fixed price':a.bids?a.bids+' bid'+(a.bids>1?'s':'')+' so far':'Starting price, no bids yet'}</span>
+  ${!live?'':a.mine?'<span class="small muted">Your sale</span>':fixed?`<button class="pri" data-now="${esc(a.id)}">Buy now</button>`:a.leading?'<span class="small lead">You have the highest bid</span>':`${a.myBid?'<span class="small err" style="color:var(--acc);font-weight:600">You were outbid</span>':''}<form data-bid="${esc(a.id)}"><input type="number" inputmode="numeric" min="${next}" max="100000" step="1" value="${next}" aria-label="Your bid for ${esc(a.title)} in rupees"><button class="pri">Bid</button></form>`}</article>`};
+ const live=auc.filter(a=>a.status==='live'&&a.endsAt>now()).sort((x,y)=>x.endsAt-y.endsAt),n={};live.forEach(a=>n[a.cat]=(n[a.cat]||0)+1);if(aCat!=='all'&&!ACATS[aCat])aCat='all';
+ $('#aCats').innerHTML=[['all','All',live.length],...Object.entries(ACATS).map(([k,l])=>[k,l,n[k]||0])].map(([k,l,c])=>`<button type="button" data-cat="${k}" aria-pressed="${aCat===k}">${l}<span>${c}</span></button>`).join('');
+ const show=live.filter(a=>aCat==='all'||a.cat===aCat);
+ $('#aLive').innerHTML=show.length?show.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><h3>${aCat==='all'?'Nothing on sale yet':'Nothing in '+ACATS[aCat]+' yet'}</h3><p class="muted">Own a copy? Be the first to put one up.</p></div>`;
+ const sold=auc.filter(a=>['won','paid','done'].includes(a.status)).sort((x,y)=>y.endsAt-x.endsAt).slice(0,8);$('#aEndedBox').hidden=!sold.length;$('#aEnded').innerHTML=sold.map(card).join('');
  document.querySelectorAll('#v-auctions canvas[data-aw]').forEach(cv=>{const w=walls.find(x=>x.id===cv.dataset.aw);w&&paintPreview(cv,w)});
- const listed=new Set(all.filter(a=>['live','ended','paid'].includes(aState(a))).map(a=>a.code));const own=ownedUnits().filter(u=>!listed.has(u.code));
- $('#aCodes').innerHTML=own.map(u=>`<option value="${esc(u.code)}">${esc(u.title)}</option>`).join('');
- const mine=all.filter(a=>a.seller===S.uid),won=all.filter(a=>a.seller!==S.uid&&aState(a)!=='live'&&a.status!=='cancelled'&&(bidsFor(a)[0]?.uid===S.uid));
- const myBid=a=>bidsAll.find(d=>d.id===S.uid)?.items?.[a.aid];
- $('#aMine').innerHTML=(!S.uid?'<p class="muted">Sign in to see your auctions.</p>':'')+([...mine.map(a=>{const st=aState(a),top=bidsFor(a)[0];return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>Selling: ${esc(a.title)}</strong><br><span class="small muted">${esc(st)} · ${top?rupee(top.amount)+' by '+esc(nm(top.uid)):'no bids'}</span>
-  ${st==='live'&&!top?`<div><button data-cancel="${esc(a.aid)}">Cancel</button></div>`:''}
-  ${st==='ended'&&top?`<p class="small">Winner pays you <strong>${rupee(netOf(top.amount))}</strong> (90% of ${rupee(top.amount)}). ${(()=>{const wb=bidsAll.find(d=>d.id===top.uid)?.items?.[a.aid];return !wb?.feeRef?'Waiting for the winner to pay the 10% website fee first.</p>':!wb?.paidRef?'Fee paid. Waiting for the winner to pay you.</p>':`Their UTR to you: <strong>${esc(wb.paidRef)}</strong></p><button class="pri" data-recv="${esc(a.aid)}" data-w="${esc(top.uid)}" data-amt="${esc(top.amount)}">I received ${rupee(netOf(top.amount))}</button>`})()}`:''}
-  ${st==='paid'?'<p class="small muted">Waiting for the store to move the code to the winner.</p>':''}${st==='transferred'?'<p class="small muted">Sold and transferred ✓</p>':''}</div>`}),
-  ...won.map(a=>{const top=bidsFor(a)[0],mb=myBid(a),st=aState(a),fee=feeOf(top.amount),net=netOf(top.amount);
-   const lk=(vpa,amt,note)=>`upi://pay?pa=${encodeURIComponent(vpa)}&am=${amt}.00&cu=INR&tn=${encodeURIComponent(note)}`;
-   return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>You won: ${esc(a.title)}</strong> <span class="price">${rupee(top.amount)}</span>
-  ${st==='ended'?(!mb?.feeRef?`<div class="stepTabs"><span class="on">1 · Website fee</span><span>2 · Pay seller</span></div>
-   <form class="split2" data-fee="${esc(a.aid)}"><div class="payrow"><span>Pay the 10% website fee first: <b class="price">${rupee(fee)}</b><br><span class="small muted">to ${esc(payName(S.cfg.upi))}</span></span>${ON_PHONE?`<a class="btn pri" href="${esc(lk(S.cfg.upi,fee,'Bid fee '+a.aid))}">Pay fee</a>`:`<button type="button" class="pri" data-qr="store|${fee}">Pay fee</button>`}</div>
-   <input name="fee" placeholder="12-digit UTR of the fee payment" inputmode="numeric" aria-label="UTR of the fee payment"><button class="pri">Save fee UTR and continue</button>
-   <p class="small muted" style="margin:0">Step 2 (paying the seller ${rupee(net)}) opens after this.</p></form>`
-   :`<div class="stepTabs"><span class="done">1 · Fee paid ✓</span><span class="on">2 · Pay seller</span></div>
-   <p class="small muted" style="margin:6px 0 0">Fee UTR: <strong>${esc(mb.feeRef)}</strong></p>
-   <form class="split2" data-paid="${esc(a.aid)}"><div class="payrow"><span>Now pay the seller 90%: <b class="price">${rupee(net)}</b><br><span class="small muted">to ${esc(a.upi)}</span></span><a class="btn pri" href="${esc(lk(a.upi,net,'Bid '+a.aid))}" data-qr="${esc(a.upi)}|${net}">Pay seller</a></div>
-   <input name="seller" placeholder="12-digit UTR of the seller payment" inputmode="numeric" value="${esc(mb?.paidRef||'')}" aria-label="UTR of the seller payment"><button class="pri">${mb?.paidRef?'Update':'Save'} seller UTR</button></form>`):st==='paid'?'<p class="small muted">Seller confirmed. The store is checking the fee, then the code moves to you.</p>':'<p class="small muted">It\'s yours. Find it in My packs.</p>'}</div>`})].join('')||(S.uid?'<p class="muted">No auctions or wins yet.</p>':''))}
-async function saveMy(path,fn){const cur=(await A.get(path))||{items:{}};cur.items=cur.items||{};fn(cur.items);await A.set(path,cur)}
+ const mine=auc.filter(a=>a.mine||a.won||(a.myBid&&a.status==='live')).sort((x,y)=>y.endsAt-x.endsAt);
+ const lk=(vpa,amt,note)=>`upi://pay?pa=${encodeURIComponent(vpa)}&am=${(+amt).toFixed(2)}&cu=INR&tn=${encodeURIComponent(note)}`,pay=(key,amt,note,vpa,label)=>ON_PHONE?`<a class="btn pri" href="${esc(lk(vpa,amt,note))}">${label}</a><button type="button" data-qr="${key}">Show QR</button>`:`<button type="button" class="pri" data-qr="${key}">${label}</button>`;
+ const sale=a=>{const h=`<strong>Selling: ${esc(a.title)}</strong> `;
+  if(a.status==='live')return h+`<br><span class="small muted">${a.kind==='fixed'?'Fixed price '+inr(a.price):a.top?'Highest bid '+inr(a.top)+' · you would get '+inr(netOf(a.top)):'No bids yet · starts at '+inr(a.price)} · <span class="tl" data-end="${esc(a.endsAt)}">${fmtLeft(a.endsAt-now())}</span></span>${a.top?'':`<div style="margin-top:8px"><button data-cancel="${esc(a.id)}">Cancel sale</button></div>`}`;
+  if(a.status==='won')return h+`<span class="price">${inr(a.amount)}</span><p class="small" style="margin:6px 0 0">The winner pays you <strong>${inr(a.net)}</strong> and the store ${inr(a.fee)} commission. ${!a.feeRef?'Waiting for them to pay the commission.':!a.sellerRef?'Commission paid. Waiting for them to pay you.':`Their payment reference (UTR): <strong>${esc(a.sellerRef)}</strong>. Check your UPI app before you confirm.`}</p>${a.sellerRef?`<button class="pri" style="margin-top:8px" data-recv="${esc(a.id)}">I received ${inr(a.net)}</button>`:!a.feeRef&&now()-a.wonAt>1728e5?`<button style="margin-top:8px" data-rel="${esc(a.id)}">Winner did not pay</button>`:''}`;
+  return h+`<br><span class="small muted">${{paid:'You confirmed the payment. The store is moving the copy to the buyer.',done:'Sold for '+inr(a.amount)+' ✓ You received '+inr(a.net),ended:'Ended with no bids. You can put it up again.',cancelled:'Cancelled',unpaid:'The winner did not pay. You can put it up again.'}[a.status]||''}</span>`};
+ const buy=a=>{const h=`<strong>${a.status==='live'?'Your bid':'You won'}: ${esc(a.title)}</strong> `;
+  if(a.status==='live')return h+`<br><span class="small ${a.leading?'lead':'muted'}" ${a.leading?'style="color:#17663a;font-weight:700"':''}>${a.leading?'Highest bid: '+inr(a.top):'Outbid. You bid '+inr(a.myBid)+', now '+inr(a.top)} · <span class="tl" data-end="${esc(a.endsAt)}">${fmtLeft(a.endsAt-now())}</span></span>`;
+  if(a.status==='won'&&!a.feeRef)return h+`<span class="price">${inr(a.amount)}</span><div class="stepTabs"><span class="on">1 · Commission</span><span>2 · Pay seller</span></div>
+   <form class="split2" data-ref="fee" data-id="${esc(a.id)}"><div class="payrow"><span>10% of your ${inr(a.amount)}: <b class="price">${inr(a.fee)}</b><br><span class="small muted">to ${esc(S.cfg.payee||S.cfg.name)}</span></span>${pay('store|'+a.fee,a.fee,'Commission '+a.id,S.cfg.upi,'Pay '+inr(a.fee))}</div>
+   <input name="ref" placeholder="12-digit UTR of this payment" inputmode="numeric" maxlength="12" aria-label="UTR of the commission payment"><button class="pri">Save and continue</button><p class="small muted" style="margin:0">Next you pay the seller the other ${inr(a.net)}. Please pay both within 48 hours.</p></form>`;
+  if(a.status==='won')return h+`<span class="price">${inr(a.amount)}</span><div class="stepTabs"><span class="done">1 · Commission ✓</span><span class="on">2 · Pay seller</span></div>
+   <form class="split2" data-ref="seller" data-id="${esc(a.id)}"><div class="payrow"><span>The seller's 90%: <b class="price">${inr(a.net)}</b><br><span class="small muted">to ${esc(a.upi)}</span></span>${pay(esc(a.upi)+'|'+a.net,a.net,'Wallpaper '+a.id,a.upi,'Pay '+inr(a.net))}</div>
+   <input name="ref" placeholder="12-digit UTR of this payment" inputmode="numeric" maxlength="12" value="${esc(a.sellerRef||'')}" aria-label="UTR of the seller payment"><button class="pri">${a.sellerRef?'Update':'Save'}</button>${a.sellerRef?'<p class="small muted" style="margin:0">Saved. Waiting for the seller to confirm.</p>':''}</form>`;
+  return h+`<br><span class="small muted">${{paid:'The seller confirmed. The store is checking the commission, then the copy moves to you.',done:'It is yours ✓ Download it from My packs.',unpaid:'Not paid in time, so the seller took the copy back.'}[a.status]||''}</span>`};
+ $('#aMine').innerHTML=!S.uid?'<p class="muted">Sign in to see your sales and wins.</p>':mine.length?mine.map(a=>`<div class="mi">${a.mine?sale(a):buy(a)}</div>`).join(''):'<p class="muted">Nothing yet. Your sales, bids and wins show here.</p>'}
 /* reads the hidden code from an uploaded picture; older copies had a barcode in the corner */
 async function readProof(file){const url=URL.createObjectURL(file);try{const img=await loadImg(url);const W=img.naturalWidth,H=img.naturalHeight,k0=Math.min(1,4096/Math.max(W,H)),w=Math.round(W*k0),h=Math.round(H*k0);
  await new Promise(r=>setTimeout(r,30));const c0=document.createElement('canvas');c0.width=w;c0.height=h;const x0=c0.getContext('2d',{willReadFrequently:true});x0.imageSmoothingQuality='high';x0.drawImage(img,0,0,w,h);const f=WM.scan(x0.getImageData(0,0,w,h).data,w,h);if(f)return {code:f.code};
@@ -1127,45 +1139,39 @@ async function readProof(file){const url=URL.createObjectURL(file);try{const img
   const d=x.getImageData(0,0,c.width,c.height);const r=window.jsQR&&jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&/^PD1\|/.test(r.data)){const [,code,utr,wid]=r.data.split('|');return {code,utr,wid}}}
  return null}finally{URL.revokeObjectURL(url);delete imgCache[url]}}
 const NOCODE='No hidden code found. Use a picture from your download, not a preview, a screenshot or a cropped copy.';
-$('#aImg').addEventListener('change',async e=>{const f=e.target.files[0],o=$('#aProof');if(!f){o.textContent='';return}o.textContent='Reading the hidden code…';const p=await readProof(f).catch(()=>null);
- if(!p){o.textContent=NOCODE;return}
- if(!ownedUnits().some(u=>u.code===p.code)){o.textContent=`This picture is copy ${p.code}, which is not in your packs.`;return}
- $('#aCode').value=p.code;$('#aUtr').value=refFor(p.code)||p.utr||'';o.textContent=`Code found ✓ ${p.code}. We filled in the code and payment reference for you.`});
-function refFor(code){const g=Object.entries(myGrants?.orders||{}).find(([k,g])=>g.status==='verified'&&(g.units||[]).some(u=>u.code===code));if(!g)return null;const [oid,gr]=g;if(oid.startsWith('A-'))return gr.ref||null;return (myOrders?.list||[]).find(o=>o.id===oid)?.ref||null}
-const splitText=()=>{const v=Math.max(0,Math.round(+$('#aStart').value||0));$('#aSplit').textContent=v?`At ${rupee(v)}: ${rupee(feeOf(v))} website fee, you receive ${rupee(netOf(v))}. The same 10% applies to the final winning bid.`:''};
-$('#aStart').addEventListener('input',splitText);setTimeout(splitText,0);
-$('#aForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('#aMsg');const code=$('#aCode').value.trim().toUpperCase(),utr=$('#aUtr').value.trim().replace(/\s/g,''),upi=$('#aUpi').value.trim();
- if(!/^WP-[A-Z0-9]{4}-[A-Z0-9]{6}-[A-Z0-9]$/.test(code)){m.textContent='Enter the full authenticity code, like WP-ABCD-K7Q2MX-R.';return}
- const u=ownedUnits().find(x=>x.code===code);if(!u){m.textContent='That code isn\'t one of your copies.';return}
- const ref=refFor(code);if(!ref||ref.replace(/\s/g,'')!==utr){m.textContent='The payment reference doesn\'t match the purchase of this copy. Check My packs for the right one.';return}
- const f=$('#aImg').files[0];if(!f){m.textContent='Upload a picture from your download first.';return}
- m.textContent='Checking the hidden code in your picture…';const p=await readProof(f).catch(()=>null);
- if(!p){m.textContent=NOCODE;return}
- if(p.code!==code){m.textContent='This picture carries a different code: '+p.code+'.';return}
- if(aucs().some(a=>a.code===code&&['live','ended','paid'].includes(aState(a)))){m.textContent='This copy is already up for bids.';return}
- if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)){m.textContent='A UPI ID looks like name@bank.';return}
- const start=Math.max(20,Math.round(+$('#aStart').value)||20);
- const aid='A'+Date.now().toString(36).toUpperCase()+rnd(3);$('#aGo').disabled=true;
- try{await saveMy('listings/'+S.uid,it=>it[aid]={code,ref:utr,proof:'hidden',wid:u.wid,title:u.title,start,inc:Math.max(1,+$('#aInc').value),endsAt:now()+(+$('#aDur').value)*3600e3,upi,fee:FEE,status:'live',createdAt:now()});m.textContent='Code matched ✓ Listed. Your copy is open for bids.';e.target.reset();$('#aProof').textContent='';splitText()}
- catch(err){m.textContent='Could not list ('+(err.code||err.message)+')'}finally{$('#aGo').disabled=false}});
-$('#v-auctions').addEventListener('submit',async e=>{const f=e.target;if(f.dataset.bid){e.preventDefault();if(!canBuy())return;const a=aucs().find(x=>x.aid===f.dataset.bid);if(!a||aState(a)!=='live'){toast('This auction has ended');return}const top=bidsFor(a)[0],min=top?top.amount+a.inc:a.start,v=+f.querySelector('input').value;
-  if(!(v>=min)){toast('Bid at least '+rupee(min));return}const mine=bidsAll.find(d=>d.id===S.uid)?.items?.[a.aid];if(mine&&v<=mine.amount){toast('Raise your bid above '+rupee(mine.amount));return}
-  try{await saveMy('bids/'+S.uid,it=>it[a.aid]={amount:v,at:now()});toast('Bid placed: '+rupee(v))}catch(err){toast('Bid failed ('+(err.code||err.message)+')')}}
- else if(f.dataset.fee){e.preventDefault();const fee=f.elements.fee.value.trim();if(!/^\d{12}$/.test(fee)){toast('A UPI UTR is 12 digits');return}try{await saveMy('bids/'+S.uid,it=>it[f.dataset.fee]={...it[f.dataset.fee],feeRef:fee,feeAt:now()});toast('Fee UTR saved. Now pay the seller')}catch(err){toast('Failed: '+(err.code||err.message))}}
- else if(f.dataset.paid){e.preventDefault();const mine=bidsAll.find(d=>d.id===S.uid)?.items?.[f.dataset.paid];if(!mine?.feeRef){toast('Pay the 10% website fee first');return}const ref=f.elements.seller.value.trim();if(!/^\d{12}$/.test(ref)){toast('A UPI UTR is 12 digits');return}if(ref===mine.feeRef){toast('The seller payment has a different UTR from the fee');return}try{await saveMy('bids/'+S.uid,it=>it[f.dataset.paid]={...it[f.dataset.paid],paidRef:ref,paidAt:now()});toast('Saved. The seller and the store will confirm')}catch(err){toast('Failed: '+(err.code||err.message))}}});
-$('#aMine').addEventListener('click',e=>{const q=e.target.closest('[data-qr]');if(!q||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;e.preventDefault();const [to,amt]=q.dataset.qr.split('|'),vpa=to==='store'?S.cfg.upi:to;$('#qrT').textContent='Scan to pay';$('#qrV').textContent=payName(vpa);$('#qrA').textContent=rupee(+amt);const qb=$('#qrBig');qb.innerHTML='';try{showQR(qb,{text:`upi://pay?pa=${encodeURIComponent(vpa)}&am=${amt}.00&cu=INR`,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}catch(err){qb.textContent='QR unavailable'}$('#qrPop').hidden=false});
-$('#aMine').addEventListener('click',async e=>{const b=e.target.closest('button[data-cancel],button[data-recv]');if(!b)return;
- try{if(b.dataset.cancel){await saveMy('listings/'+S.uid,it=>it[b.dataset.cancel].status='cancelled');toast('Auction cancelled')}
- if(b.dataset.recv){b.disabled=true;await saveMy('listings/'+S.uid,it=>Object.assign(it[b.dataset.recv],{status:'paid',winner:b.dataset.w,price:+b.dataset.amt,paidAt:now()}));toast('Thanks. The store will check the fee and transfer the code')}}catch(err){toast('Failed: '+(err.code||err.message));b.disabled=false}});
-setInterval(()=>{let ended=false;document.querySelectorAll('[data-end]').forEach(el=>{const ms=+el.dataset.end-now();if(ms<=0&&el.textContent!=='Ended')ended=true;el.textContent=fmtLeft(ms)});if(ended)renderAuctions()},1000);
-function renderXfer(){if(!S.admin)return;const list=aucs().filter(a=>a.status==='paid');
- $('#d-xfer').innerHTML=list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Wallpaper</th><th>Code</th><th>Seller</th><th>Winner</th><th>Price</th><th>Fee (10%) UTR</th><th>Seller UTR</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td>${esc(a.title)}</td><td><code>${esc(a.code)}</code></td><td>${esc(nm(a.seller))}</td><td>${esc(nm(a.winner))}</td><td class="n">${rupee(a.price)}<br><span class="small muted">fee ${rupee(feeOf(a.price))}</span></td><td><code>${esc(bidsAll.find(d=>d.id===a.winner)?.items?.[a.aid]?.feeRef||'—')}</code><br><span class="small muted">to ${esc(S.cfg.upi)}</span></td><td><code>${esc(bidsAll.find(d=>d.id===a.winner)?.items?.[a.aid]?.paidRef||'—')}</code></td><td class="n"><button class="pri" data-xf="${esc(a.aid)}" data-s="${esc(a.seller)}">Approve transfer</button></td></tr>`).join('')}</tbody></table></div><p class="small muted">The seller has confirmed their 90%. Check the 10% fee UTR in your PhonePe app, then approve to move the code and download to the winner.</p>`:'<div class="empty"><h3>No transfers waiting</h3><p class="muted">Auctions show here once the seller confirms payment.</p></div>'}
-$('#d-xfer').addEventListener('click',async e=>{const b=e.target.closest('[data-xf]');if(!b)return;const a=aucs().find(x=>x.aid===b.dataset.xf&&x.seller===b.dataset.s);if(!a)return;b.disabled=true;
- try{const sg=(await A.get('grants/'+a.seller))||{orders:{}};let unit=null;for(const g of Object.values(sg.orders||{})){const i=(g.units||[]).findIndex(u=>u.code===a.code);if(i>=0){unit=g.units.splice(i,1)[0];break}}
-  if(!unit){toast('The seller no longer holds this code');b.disabled=false;return}await A.set('grants/'+a.seller,sg);
-  const wg=(await A.get('grants/'+a.winner))||{orders:{}};wg.orders=wg.orders||{};wg.orders['A-'+a.aid]={status:'verified',units:[unit],at:now(),amount:a.price,via:'auction',ref:bidsAll.find(d=>d.id===a.winner)?.items?.[a.aid]?.paidRef||''};await A.set('grants/'+a.winner,wg);
-  const c=await A.get('codes/'+a.code);await A.set('codes/'+a.code,{...(c||{}),buyer:names[a.winner]||'Member',at:now(),via:'auction'});
-  const l=await A.get('listings/'+a.seller);l.items[a.aid].status='transferred';await A.set('listings/'+a.seller,l);toast('Transferred ✓')}catch(err){toast('Failed: '+(err.code||err.message));b.disabled=false}});
+const CHK=['Hidden code found in the picture','Issued by this store','Belongs to your account','Not already on sale'];
+function aChk(n,bad){$('#aChk').innerHTML=CHK.map((t,i)=>`<li class="${i<n?'ok':i===n&&bad?'no':''}">${esc(i===n&&bad?bad:t)}</li>`).join('')}
+aChk(0);$('#aCat').innerHTML=Object.entries(ACATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+$('#aNew').onclick=()=>{if(!canBuy())return;$('#aListCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('#aImg').focus({preventScroll:true})};
+$('#aCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){aCat=b.dataset.cat;renderAuctions();$('#aCats [data-cat="'+aCat+'"]')?.focus()}});
+$('#aImg').addEventListener('change',async e=>{const f=e.target.files[0];aOK=null;$('#aStep2').hidden=true;$('#aMsg').textContent='';aChk(0);if(!f)return;$('#aMsg').textContent='Reading the hidden code…';const p=await readProof(f).catch(()=>null);if(e.target.files[0]!==f)return;
+ if(!p){$('#aMsg').textContent='';aChk(0,NOCODE);return}aChk(1);$('#aMsg').textContent='Checking who owns it…';let r;try{r=await AUCS.check(p.code)}catch(err){$('#aMsg').textContent=err.message||'Could not check. Try again.';return}
+ if(e.target.files[0]!==f)return;$('#aMsg').textContent='';if(!r.ok){aChk({fake:1,owner:2,listed:3}[r.why]??1,r.msg);return}
+ aChk(4);aOK=r;$('#aTitle').textContent=r.title;$('#aCopy').textContent='Your copy '+r.code;$('#aCat').value=r.cat;const w=walls.find(x=>x.id===r.wid);if(w)paintPreview($('#aPrev'),w);$('#aStep2').hidden=false;aKind()});
+const kindOf=()=>$('#aForm').elements.aKind.value;
+function aKind(){const fx=kindOf()==='fixed',v=Math.round(+$('#aStart').value||0);$('#aPriceL').textContent=fx?'Your price (₹)':'Starting price (₹)';$('#aIncL').hidden=fx;$('#aSplit').innerHTML=v>=20?`If it sells for ${inr(v)}: <strong>you get ${inr(netOf(v))}</strong>, and ${inr(feeOf(v))} (10%) goes to the store.${fx?'':' The same split applies to the winning bid.'}`:'The lowest price is ₹20.'}
+$('#aForm').addEventListener('input',e=>{if(e.target.matches('#aStart,[name=aKind]'))aKind()});aKind();
+$('#aForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('#aMsg');if(!aOK){if(!m.textContent)m.textContent='Add a picture from your pack first.';return}const b=$('#aGo');b.disabled=true;m.textContent='Putting it on sale…';
+ try{await AUCS.create({p_code:aOK.code,p_cat:$('#aCat').value,p_kind:kindOf(),p_price:Math.round(+$('#aStart').value),p_step:Math.round(+$('#aInc').value)||1,p_hours:+$('#aDur').value,p_upi:$('#aUpi').value.trim()});
+  const t=aOK.title;aOK=null;aCat='all';e.target.reset();aChk(0);aKind();$('#aStep2').hidden=true;m.textContent='';toast(t+' is on sale ✓');await loadAuc(true);$('#aLive').scrollIntoView({block:'center'})}
+ catch(err){m.textContent=err.message||'Could not list it. Try again.'}finally{b.disabled=false}});
+$('#v-auctions').addEventListener('submit',async e=>{const f=e.target;if(f.id==='aForm')return;e.preventDefault();const b=f.querySelector('button:not([data-qr])');
+ if(f.dataset.bid){if(!canBuy())return;const v=Math.round(+f.querySelector('input').value);if(v>=1000&&!confirm('Bid '+rupee(v)+'?'))return;b.disabled=true;document.activeElement?.blur();await aDo(()=>AUCS.bid(f.dataset.bid,v),'Your bid of '+rupee(v)+' is the highest');b.disabled=false}
+ else if(f.dataset.ref){const v=f.elements.ref.value.replace(/\s/g,'');b.disabled=true;document.activeElement?.blur();const ok=await aDo(()=>AUCS.ref(f.dataset.id,f.dataset.ref,v),f.dataset.ref==='fee'?'Saved. Now pay the seller':'Saved. The seller will confirm');if(!ok&&f.isConnected)b.disabled=false}});
+$('#v-auctions').addEventListener('click',async e=>{const b=e.target.closest('button[data-now],button[data-cancel],button[data-recv],button[data-rel],[data-qr]');if(!b)return;const d=b.dataset;
+ if(d.qr){const [to,amt]=d.qr.split('|'),vpa=to==='store'?S.cfg.upi:to;$('#qrT').textContent='Scan to pay';$('#qrV').textContent=payName(vpa);$('#qrA').textContent=inr(+amt);const qb=$('#qrBig');qb.innerHTML='';try{showQR(qb,{text:`upi://pay?pa=${encodeURIComponent(vpa)}&am=${(+amt).toFixed(2)}&cu=INR`,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}catch(err){qb.textContent='QR unavailable'}$('#qrPop').hidden=false;return}
+ const a=auc.find(x=>x.id===(d.now||d.cancel||d.recv||d.rel));if(!a)return;
+ if(d.now){if(!canBuy()||!confirm(`Buy ${a.title} for ${inr(a.price)}? You pay ${inr(feeOf(a.price))} to the store and ${inr(netOf(a.price))} to the seller.`))return;b.disabled=true;if(await aDo(()=>AUCS.bid(a.id,a.price),'It is yours. Pay within 48 hours'))$('#aMine').scrollIntoView({block:'center'})}
+ if(d.cancel&&confirm('Cancel this sale?'))await aDo(()=>AUCS.cancel(a.id),'Sale cancelled');
+ if(d.recv&&confirm(`Did ${inr(a.net)} arrive in your bank account? The copy leaves your packs after this.`))await aDo(()=>AUCS.received(a.id),'Thanks. The store will move the copy');
+ if(d.rel&&confirm('Take the copy back? The winner loses this sale.'))await aDo(()=>AUCS.release(a.id),'The copy is free to sell again')});
+setInterval(()=>{let ended=false;document.querySelectorAll('[data-end]').forEach(el=>{const ms=+el.dataset.end-now();if(ms<=0&&el.textContent!=='Ended')ended=true;el.textContent=fmtLeft(ms)});if(ended)setTimeout(()=>loadAuc(true),1200)},1000);
+setInterval(()=>{if(!document.hidden&&(!$('#v-auctions').hidden||(S.admin&&!$('#v-dashboard').hidden)))loadAuc()},12000);addEventListener('hashchange',()=>{if(location.hash==='#auctions')loadAuc()});
+function renderXfer(){if(!S.admin||!AUCS)return;const st={won:0,paid:1},list=auc.filter(a=>a.status in st).sort((x,y)=>st[y.status]-st[x.status]),done=auc.filter(a=>a.status==='done'),sum=done.reduce((t,a)=>t+ +a.fee,0);
+ $('#d-xfer').innerHTML=`<div class="kpis" style="margin-bottom:14px"><div class="card"><span class="small muted">Commission earned (10%)</span><b>${inr(Math.round(sum*100)/100)}</b></div><div class="card"><span class="small muted">Copies resold</span><b>${done.length}</b></div><div class="card"><span class="small muted">On sale now</span><b>${auc.filter(a=>a.status==='live').length}</b></div></div>`+(list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Wallpaper</th><th>Seller</th><th>Winner</th><th>Price</th><th>Commission</th><th>To seller</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td>${esc(a.title)}<br><code>${esc(a.code)}</code></td><td>${esc(a.sellerName||'Member')}</td><td>${esc(a.winnerName||'Member')}</td><td class="n">${inr(a.amount)}</td><td>${inr(a.fee)}<br><span class="small muted">UTR ${esc(a.feeRef||'not paid yet')}</span></td><td>${inr(a.net)}<br><span class="small muted">UTR ${esc(a.sellerRef||'not paid yet')}</span></td><td class="n">${a.status==='paid'?`<button class="pri" data-xf="${esc(a.id)}">Approve and move copy</button>`:'<span class="small muted">Waiting for payment</span>'}<button data-xr="${esc(a.id)}" ${a.status==='paid'?'hidden':''} style="margin-top:6px">Cancel sale</button></td></tr>`).join('')}</tbody></table></div><p class="small muted">Before you approve, find the commission UTR in your UPI app. Approving moves the copy, its code and its download to the winner.</p>`:'<div class="empty"><h3>No sales waiting</h3><p class="muted">A sale shows here once someone wins it.</p></div>')}
+$('#d-xfer').addEventListener('click',async e=>{const b=e.target.closest('[data-xf],[data-xr]');if(!b)return;const a=auc.find(x=>x.id===(b.dataset.xf||b.dataset.xr));if(!a)return;
+ if(b.dataset.xf){if(!confirm(`Did you find the commission of ${inr(a.fee)} (UTR ${a.feeRef}) in your UPI app?`))return;b.disabled=true;await aDo(()=>AUCS.transfer(a.id),'Moved to the winner ✓')}
+ else if(confirm('Cancel this sale and give the copy back to the seller?'))await aDo(()=>AUCS.release(a.id),'Cancelled')});
 
 /* ---------- motion ---------- */
 const STILL=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1410,7 +1416,7 @@ function showStudioBtn(){document.body.classList.toggle('adm',adminOK);$('#stuBt
 
 /* ---------- routing ---------- */
 const VIEWS=['account','home','story','shop','cart','auctions','purchases','verify','dashboard'];
-const BIDS_LIVE=false;const AUC=()=>true;const bidsOpen=()=>BIDS_LIVE||OWN||S.mode==='demo';
+const AUC=()=>true;
 const SEC=['drops','about','compare','how','value','authentic'];
 function route(){let h=location.hash.slice(1);const sec=SEC.includes(h)?h:null;if(sec)h='shop';if(!h)h='home';if(!VIEWS.includes(h)||(h==='dashboard'&&!S.admin)||(h==='auctions'&&!AUC()))h='shop';$('#q').hidden=h!=='shop';const fresh=$('#v-'+h).hidden;VIEWS.forEach(v=>{const el=$('#v-'+v),was=el.hidden;el.hidden=v!==h;if(!el.hidden&&was&&!STILL){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}});document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#crumbHere').textContent={account:'Account',home:'Home',story:'About',shop:'Drops',cart:'Cart',auctions:'Bid',purchases:'My packs',verify:'Verify',dashboard:'Dashboard'}[h];if(sec)requestAnimationFrame(()=>document.getElementById(sec).scrollIntoView({behavior:'smooth'}));else if(h!=='shop'||fresh)scrollTo({top:0,behavior:'instant'})}
@@ -1469,7 +1475,7 @@ function onWalls(list){setTimeout(()=>{renderReel();renderHome()},0);walls=list.
 function onCfg(c){if(c)S.cfg={...S.cfg,...c};$('#storeName').innerHTML=esc(S.cfg.name).replace(/\s(\S+)$/,'<span>.</span>$1');document.title=S.cfg.name;$('#footName').textContent=S.cfg.name;fillSettings();renderShop();renderPay&&$('#checkout').hidden===false&&renderPay()}
 function startData(){if(AUTOPAY())$('#packNote').textContent='Your 5 wallpapers download by themselves when the payment succeeds. You can download them again here any time.';renderAcct();renderAccount();A.watchDoc('config/landing',d=>{LST={...LDEF,...(d||{})};if(!LPALS[LST.palette])LST.palette=LDEF.palette;if(!LFORMS[LST.form])LST.form=LDEF.form;liveApply();if(!$('#studio').hidden)studioFields()});showStudioBtn();$('#aucLink').hidden=!AUC();A.watchCol('wallpapers',onWalls);A.watchDoc('config/store',onCfg);
  if(S.uid){A.watchDoc('orders/'+S.uid,d=>{myOrders=d;renderMine();if(!OWN)renderAccount()});A.watchDoc('grants/'+S.uid,d=>{myGrants=d;renderMine();renderAuctions();autoDeliver()})}else renderMine();
- A.watchCol('listings',l=>{listings=l;renderAuctions();renderXfer()});A.watchCol('bids',l=>{bidsAll=l;renderAuctions();renderXfer()});
+ renderAuctions();loadAuc(true);
  showUploadButtons();
  applyGate();
  if(AU?.link){const l=AU.link;AU.link='';if(l==='error')ac={...ac,step:'in',ok:false,msg:'That email link has expired or was already used. Ask for a new email.'};else if(S.uid&&l==='recovery')ac={...ac,step:'newpw',email:S.me.email,msg:''};location.replace(l!=='error'&&l!=='recovery'&&S.me?.hasPassword&&cart.length?'#cart':'#account');renderAccount(true)}
